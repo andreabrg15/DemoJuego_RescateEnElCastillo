@@ -64,9 +64,9 @@ public:
 		glEnable(GL_LIGHT0);
 		glLightfv(GL_LIGHT0, GL_POSITION, AmbPos);
 
-		lago = new Water(hWnd, L"Imagenes//water.jpg", L"Imagenes//water.jpg", 200, 200);
+		lago = new Water(hWnd, L"Imagenes//water.png", L"Imagenes//water.png", 512, 512);
 
-		terrain = new Terrain(hWnd, L"Imagenes//terreno.png", L"Imagenes//ground.png", L"Imagenes//ground.png", 400, 400);
+		terrain = new Terrain(hWnd, L"Imagenes//terreno.png", L"Imagenes//RockGrassy.jpg", L"Imagenes//RockGrassy.jpg", 400, 400);
 
 		Castle = new EDXFramework::Model("Modelos//Castle//Castle.obj", "Modelos//Castle//Castle.bmp", 1);
 		
@@ -135,14 +135,14 @@ public:
 		//Lago
 		glPushMatrix();
 			glScalef(0.6, 0.7, 0.4);
-			glTranslatef(-84, 25.0f, -11);
+			glTranslatef(0, 25.0f, -145);
 			lago->Draw();
 		glPopMatrix();
 
 		//VistaAgua
 		glPushMatrix();
 			vistaAgua->draw();
-			if (py < 24) {
+			if (py < 18) {
 				vistaAgua->density = 0.01;
 			}
 			else {
@@ -152,7 +152,7 @@ public:
 
 		//Castle
 		glPushMatrix();
-			glTranslatef(-100.0f, 21.5f, 39);
+			glTranslatef(-25, 18.35, 90);
 			glScalef(1.5, 1.5, 1.5);
 			glRotatef(-90, 0, 1, 0);
 			Castle->Draw();
@@ -160,35 +160,37 @@ public:
 
 		//David
 		glPushMatrix();
-			glTranslatef(-12.0f, 28.0f, 0);
+			glTranslatef(-12.0f, 21.0f, 0);
 			glScalef(0.05, 0.05, 0.05);
+			glRotatef(-180, 0, 1, 0);
 			David->Draw();
 		glPopMatrix();
 
 		//Axe
 		glPushMatrix();
-			glTranslatef(10.0f, 30.0f, 20);
+			glTranslatef(10.0f, 23.0f, 20);
 			glScalef(9, 9, 9);
 			Axe->Draw();
 		glPopMatrix();
 
 		//Troll
 		glPushMatrix();
-			glTranslatef(10.0f, 28.0f, 0);
+			glTranslatef(10.0f, 21.0f, 0);
 			glScalef(5, 5, 5);
+			glRotatef(-180, 0, 1, 0);
 			Troll->Draw();
 		glPopMatrix();
 
 		//Locket
 		glPushMatrix();
-			glTranslatef(-6.0f, 9.0f, 10);
+			glTranslatef(-6.0f, 5.0f, 10);
 			glScalef(18, 18, 18);
 			Locket->Draw();
 		glPopMatrix();
 
 		//Table
 		glPushMatrix();
-			glTranslatef(19.0f, 28.0f, -35);
+			glTranslatef(19.0f, 21.0f, -35);
 			glScalef(12, 12, 12);
 			Table->Draw();
 		glPopMatrix();
@@ -197,71 +199,81 @@ public:
 		switch (poseElf) {
 		case 0: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[0]->Draw();
 			glPopMatrix();
 		} break;
 		case 1: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[0]->Draw();
 			glPopMatrix();
 		} break;
 		case 2: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[1]->Draw();
 			glPopMatrix();
 		} break;
 		case 3: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[1]->Draw();
 			glPopMatrix();
 		} break;
 		case 4: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[2]->Draw();
 			glPopMatrix();
 		} break;
 		case 5: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[2]->Draw();
 			glPopMatrix();
 		} break;
 		case 6: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[3]->Draw();
 			glPopMatrix();
 		} break;
 		case 7: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[3]->Draw();
 			glPopMatrix();
 		} break;
 		case 8: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[4]->Draw();
 			glPopMatrix();
 		} break;
 		case 9: {
 			glPushMatrix();
-			glTranslatef(0, 28.0f, movElf);
+			glTranslatef(0, 21.0f, movElf);
 			glScalef(23, 23, 23);
+			glRotatef(-180, 0, 1, 0);
 			Elf[4]->Draw();
 			glPopMatrix();
 		} break;
@@ -270,28 +282,28 @@ public:
 
 		//Well
 		glPushMatrix();
-			glTranslatef(-10, 29.0f, -10);
+			glTranslatef(16, 22.0f, -10);
 			glScalef(1.2, 1.2, 1.2);
 			Well->Draw();
 		glPopMatrix();
 
 		//Swords
 		glPushMatrix();
-			glTranslatef(14.0f, 29.0f, 20.0f);
+			glTranslatef(14.0f, 22.0f, 20.0f);
 			glScalef(3, 3, 3);
 			Swords->Draw();
 		glPopMatrix();
 
 		//Statue
 		glPushMatrix();
-			glTranslatef(20.0f, 29.0f, 20.0f);
+			glTranslatef(20.0f, 22.0f, 20.0f);
 			glScalef(1.15, 1.15, 1.15);
 			Statue->Draw();
 		glPopMatrix();
 
 		//Kitchen   /*Falta acomodarla*/
 		glPushMatrix();
-			glTranslatef(18.0f, 30.0f, 20.0f);
+			glTranslatef(18.0f, 23.0f, 20.0f);
 			glScalef(1.4, 1.4, 1.4);
 			Kitchen->Draw();
 		glPopMatrix();

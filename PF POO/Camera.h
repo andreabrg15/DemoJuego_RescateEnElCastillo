@@ -15,7 +15,7 @@ public:
 	VectorRR posc, dirc;
 	GLdouble px, py, pz, dx, dy, dz, ux, uy, uz;
 
-	float angle = 0, dir = 0;
+	float angle = 0, dir = 0; 
 	float viewVectorMag = 0, magX = 0, magZ = 0;
 
 	bool ableToMove;
@@ -26,7 +26,7 @@ public:
 
 	void cameraInitialize()
 	{
-		px = 15, py = 27, pz = -81, dx = 0, dy = 23, dz = -62;
+		px = -50, py = 26, pz = -123, dx = 0, dy = 23, dz = -25;
 		ux = 0, uy = 1, uz = 0;
 		gluLookAt(px, py, pz, dx, dy, dz, ux, uy, uz);
 		viewVectorMag = sqrt(pow(dx - px, 2) + pow(dz - pz, 2));
