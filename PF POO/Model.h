@@ -3,13 +3,13 @@
 using namespace std;
 #include "glm.h"
 #include "BMPLoader.h"
+#include "Colisiones.h"
 
 namespace EDXFramework {
 
-class Model {
+class Model : public Colisiones{
 public:
-	Model();
-	Model(string modelPath, string texturePath, bool mode);
+	Model(float _x, float _z, float _rangex, float _rangez, string modelPath, string texturePath, bool mode);
 	virtual ~Model();
 	void Draw();
 private:

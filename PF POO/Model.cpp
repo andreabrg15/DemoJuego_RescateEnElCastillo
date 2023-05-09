@@ -1,15 +1,11 @@
 #include "Model.h"
 using namespace EDXFramework;
 
-Model::Model() 
-{
-}
-
 Model::~Model() {
 	glmDelete(model);
 }
 
-Model::Model(string modelPath, string texturePath, bool mode) : textureId(0) {
+Model::Model(float _x, float _z, float _rangex, float _rangez, string modelPath, string texturePath, bool mode) : textureId(0), Colisiones(_x, _z, _rangex, _rangez) {
 	if (mode == 0)
 		drawMode = GLM_FLAT | GLM_MATERIAL;
 	else if (mode == 1)

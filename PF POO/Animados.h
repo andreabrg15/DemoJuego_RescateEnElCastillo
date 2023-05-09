@@ -7,7 +7,7 @@ using namespace EDXFramework;
 class Animados : public Model
 {
 public:
-	Animados(string modelPath, string texturePath, bool mode) : Model(modelPath, texturePath, mode)
+	Animados(float _x, float _z, float _rangex, float _rangez, string modelPath, string texturePath, bool mode) : Model(_x, _z, _rangex, _rangez, modelPath, texturePath, mode)
 	{}
 	virtual void Animacion() 
 	{

@@ -6,21 +6,18 @@ class Elfo :public Enemigos
 {
 private:
 	static int poseElf;
-	float movElf;
 public:
-	Elfo(string modelPath, string texturePath, bool mode, float _movElf) :Enemigos(modelPath, texturePath, mode)
-	{
-		movElf = _movElf;
-	}
+	Elfo(float _x, float _z, float _rangex, float _rangez, string modelPath, string texturePath, bool mode, float _movElf) :Enemigos(_x, _z, _rangex, _rangez, modelPath, texturePath, mode)
+	{}
 	void Animacion() {
 		glPushMatrix();
-		glTranslatef(0, 21.0f, movElf);
+		glTranslatef(this->getX(), 21.0f, this->getZ());
 		glScalef(1.8, 1.8, 1.8);
 		glRotatef(-180, 0, 1, 0);
 		Draw();
 		glPopMatrix();
 
-		if (poseElf < 8) {
+		if (poseElf < 26) {
 			poseElf++;
 		}
 		else {
@@ -29,8 +26,6 @@ public:
 	}
 
 	int getposeElf() { return poseElf; }
-	void setmovElf(int _movElf) { movElf = _movElf; }
-	int getmovElf() { return movElf; }
 };
 
 int Elfo::poseElf = 0;

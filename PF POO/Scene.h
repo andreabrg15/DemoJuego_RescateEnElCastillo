@@ -12,6 +12,7 @@
 #include "Camera.h"
 
 #include "Elfo.h"
+#include "Colisiones.h"
 
 #define BILLSIZE 50
 
@@ -45,6 +46,7 @@ public:
 
 	Billboard *billBoard[BILLSIZE];
 	Fog* vistaAgua = new Fog();
+	Colisiones* choque = new Colisiones(19.0, -35.0, 2.5, 2.5);
 	
 
 	Scene(HWND hWnd)
@@ -66,28 +68,28 @@ public:
 
 		terrain = new Terrain(hWnd, L"Imagenes//terreno.png", L"Imagenes//RockGrassy.jpg", L"Imagenes//RockGrassy.jpg", 400, 400);
 
-		Castle = new EDXFramework::Model("Modelos//Castle//Castle.obj", "Modelos//Castle//Castle.bmp", 1);
+		Castle = new EDXFramework::Model(-25.0, 90.0, 2.5, 2.5, "Modelos//Castle//Castle.obj", "Modelos//Castle//Castle.bmp", 1);
 		
-		David = new EDXFramework::Model("Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
-		Axe = new EDXFramework::Model("Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
-		Troll = new EDXFramework::Model("Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
-		Locket = new EDXFramework::Model("Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
-		Table = new EDXFramework::Model("Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
+		David = new EDXFramework::Model(-12.0, 0, 2.5, 2.5, "Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
+		Axe = new EDXFramework::Model(10.0, 20.0, 2.5, 2.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
+		Troll = new EDXFramework::Model(10.0, 0, 2.5, 2.5, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
+		Locket = new EDXFramework::Model(-6.0, 10.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
+		Table = new EDXFramework::Model(19.0, -35.0, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
-		Elf[0] = new Elfo("Modelos//ElfoAnim//Elfo1.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[1] = new Elfo("Modelos//ElfoAnim//Elfo2.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[2] = new Elfo("Modelos//ElfoAnim//Elfo3.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[3] = new Elfo("Modelos//ElfoAnim//Elfo4.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[4] = new Elfo("Modelos//ElfoAnim//Elfo5.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[5] = new Elfo("Modelos//ElfoAnim//Elfo6.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[6] = new Elfo("Modelos//ElfoAnim//Elfo7.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[7] = new Elfo("Modelos//ElfoAnim//Elfo8.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[8] = new Elfo("Modelos//ElfoAnim//Elfo9.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[0] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo1.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[1] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo2.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[2] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo3.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[3] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo4.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[4] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo5.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[5] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo6.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[6] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo7.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[7] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo8.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[8] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo9.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
 
-		Well = new EDXFramework::Model("Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);
-		Swords = new EDXFramework::Model("Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
-		Statue = new EDXFramework::Model("Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
-		Kitchen = new EDXFramework::Model("Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
+		Well = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
+		Swords = new EDXFramework::Model(14.0, 20.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
+		Statue = new EDXFramework::Model(20.0, 20.0, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
+		Kitchen = new EDXFramework::Model(18.0, 20.0, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
 
 		Billboards(billBoard, hWnd);
 
@@ -104,6 +106,13 @@ public:
 
 	void render(HDC hDC)
 	{
+		/*if (choque->colisiona(px, pz)) {
+			px = 0;
+		}*/
+		if (David->colisiona(px, pz)) {
+			David->setX(David->getX() + 10);
+		}
+
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
 
 		/*movElf < 10 ? movElf += 0.1 : movElf = 0;*/
@@ -153,7 +162,7 @@ public:
 
 		//Castle
 		glPushMatrix();
-			glTranslatef(-25, 18.35, 90);
+			glTranslatef(Castle->getX(), 18.35,Castle->getZ());
 			glScalef(1.5, 1.5, 1.5);
 			glRotatef(-90, 0, 1, 0);
 			Castle->Draw();
@@ -161,7 +170,7 @@ public:
 
 		//David
 		glPushMatrix();
-			glTranslatef(-12.0f, 21.0f, 0);
+			glTranslatef(David->getX(), 21.0f, David->getZ());
 			glScalef(0.05, 0.05, 0.05);
 			glRotatef(-180, 0, 1, 0);
 			David->Draw();
@@ -169,14 +178,14 @@ public:
 
 		//Axe
 		glPushMatrix();
-			glTranslatef(10.0f, 23.0f, 20);
+			glTranslatef(Axe->getX(), 23.0f, Axe->getZ());
 			glScalef(9, 9, 9);
 			Axe->Draw();
 		glPopMatrix();
 
 		//Troll
 		glPushMatrix();
-			glTranslatef(10.0f, 21.0f, 0);
+			glTranslatef(Troll->getX(), 21.0f, Troll->getZ());
 			glScalef(5, 5, 5);
 			glRotatef(-180, 0, 1, 0);
 			Troll->Draw();
@@ -184,14 +193,14 @@ public:
 
 		//Locket
 		glPushMatrix();
-			glTranslatef(-6.0f, 5.0f, 10);
+			glTranslatef(Locket->getX(), 5.0f, Locket->getZ());
 			glScalef(18, 18, 18);
 			Locket->Draw();
 		glPopMatrix();
 
 		//Table
 		glPushMatrix();
-			glTranslatef(19.0f, 21.0f, -35);
+			glTranslatef(Table->getX(), 21.0f, Table->getZ());
 			glScalef(12, 12, 12);
 			Table->Draw();
 		glPopMatrix();
@@ -200,29 +209,83 @@ public:
 		switch (Elf[0]->getposeElf()){
 		case 0:{
 			Elf[0]->Animacion();
-		} break;
+		} break; 
 		case 1: {
-			Elf[1]->Animacion();
+			Elf[0]->Animacion();
 		} break;
 		case 2: {
-			Elf[2]->Animacion();
+			Elf[0]->Animacion();
 		} break;
 		case 3: {
-			Elf[3]->Animacion();
+			Elf[1]->Animacion();
 		} break;
 		case 4: {
-			Elf[4]->Animacion();
+			Elf[1]->Animacion();
 		} break;
 		case 5: {
-			Elf[5]->Animacion();
+			Elf[1]->Animacion();
 		} break;
 		case 6: {
-			Elf[6]->Animacion();
+			Elf[2]->Animacion();
 		} break;
 		case 7: {
-			Elf[7]->Animacion();
+			Elf[2]->Animacion();
 		} break;
 		case 8: {
+			Elf[2]->Animacion();
+		} break;
+		case 9: {
+			Elf[3]->Animacion();
+		} break;
+		case 10: {
+			Elf[3]->Animacion();
+		} break;
+		case 11: {
+			Elf[3]->Animacion();
+		} break;
+		case 12: {
+			Elf[4]->Animacion();
+		} break;
+		case 13: {
+			Elf[4]->Animacion();
+		} break;
+		case 14: {
+			Elf[4]->Animacion();
+		} break;
+		case 15: {
+			Elf[5]->Animacion();
+		} break;
+		case 16: {
+			Elf[5]->Animacion();
+		} break;
+		case 17: {
+			Elf[5]->Animacion();
+		} break;
+		case 18: {
+			Elf[6]->Animacion();
+		} break;
+		case 19: {
+			Elf[6]->Animacion();
+		} break;
+		case 20: {
+			Elf[6]->Animacion();
+		} break;
+		case 21: {
+			Elf[7]->Animacion();
+		} break;
+		case 22: {
+			Elf[7]->Animacion();
+		} break;
+		case 23: {
+			Elf[7]->Animacion();
+		} break;
+		case 24: {
+			Elf[8]->Animacion();
+		} break;
+		case 25: {
+			Elf[8]->Animacion();
+		} break;
+		case 26: {
 			Elf[8]->Animacion();
 		} break;
 
@@ -230,28 +293,28 @@ public:
 
 		//Well
 		glPushMatrix();
-			glTranslatef(16, 22.0f, -10);
+			glTranslatef(Well->getX(), 22.0f, Well->getZ());
 			glScalef(1.2, 1.2, 1.2);
 			Well->Draw();
 		glPopMatrix();
 
 		//Swords
 		glPushMatrix();
-			glTranslatef(14.0f, 22.0f, 20.0f);
+			glTranslatef(Swords->getX(), 22.0f, Swords->getZ());
 			glScalef(3, 3, 3);
 			Swords->Draw();
 		glPopMatrix();
 
 		//Statue
 		glPushMatrix();
-			glTranslatef(20.0f, 22.0f, 20.0f);
+			glTranslatef(Statue->getX(), 22.0f, Statue->getZ());
 			glScalef(1.15, 1.15, 1.15);
 			Statue->Draw();
 		glPopMatrix();
 
-		//Kitchen   /*Falta acomodarla*/
+		//Kitchen   
 		glPushMatrix();
-			glTranslatef(18.0f, 23.0f, 20.0f);
+			glTranslatef(Kitchen->getX(), 23.0f, Kitchen->getZ());
 			glScalef(1.4, 1.4, 1.4);
 			Kitchen->Draw();
 		glPopMatrix();

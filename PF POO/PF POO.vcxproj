@@ -90,6 +90,7 @@
     <ClInclude Include="Billboard.h" />
     <ClInclude Include="BMPLoader.h" />
     <ClInclude Include="Camera.h" />
+    <ClInclude Include="Colisiones.h" />
     <ClInclude Include="EDXFramework.h" />
     <ClInclude Include="Elfo.h" />
     <ClInclude Include="Enemigos.h" />
