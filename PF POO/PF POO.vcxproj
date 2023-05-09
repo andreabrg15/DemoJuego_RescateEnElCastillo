@@ -86,10 +86,13 @@
     <ClCompile Include="Model.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Animados.h" />
     <ClInclude Include="Billboard.h" />
     <ClInclude Include="BMPLoader.h" />
     <ClInclude Include="Camera.h" />
     <ClInclude Include="EDXFramework.h" />
+    <ClInclude Include="Elfo.h" />
+    <ClInclude Include="Enemigos.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="GamePadRR.h" />
     <ClInclude Include="glew.h" />

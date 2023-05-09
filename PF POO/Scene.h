@@ -11,6 +11,8 @@
 #include "Fog.h"
 #include "Camera.h"
 
+#include "Elfo.h"
+
 #define BILLSIZE 50
 
 //BIENVENIDO AL ARCHIVO MAS IMPORTANTE DE TU PROYECTO
@@ -23,8 +25,6 @@ public:
 
 	short int skyIndex, lightIndex;
 	float skyRotation;
-	int poseElf;
-	float movElf;
 
 	SkyDome *skyDome = new SkyDome(hWnd, 32, 32, 500, L"Imagenes//cielo-dia.jpg");
 	Terrain *terrain;
@@ -37,7 +37,7 @@ public:
 	/*3*/EDXFramework::Model* Troll;
 	/*4*/EDXFramework::Model* Locket;
 	/*5*/EDXFramework::Model* Table;
-	/*6*/EDXFramework::Model* Elf[5];
+	/*6*/ Elfo* Elf[9];
 	/*7*/EDXFramework::Model* Well;
 	/*8*/EDXFramework::Model* Swords;
 	/*9*/EDXFramework::Model* Statue;
@@ -51,8 +51,6 @@ public:
 	{
 		this->hWnd = hWnd;
 		skyIndex = lightIndex, skyRotation = 0;
-
-		poseElf = 0, movElf = 0;
 		
 		GLfloat AmbPos[] = { 0, 400, 400, 1 };
 
@@ -76,11 +74,15 @@ public:
 		Locket = new EDXFramework::Model("Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
 		Table = new EDXFramework::Model("Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
-		Elf[0] = new EDXFramework::Model("Modelos//ElfoAnim//Elfo1.obj", "Modelos//ElfoAnim//Elfo.bmp", 1);
-		Elf[1] = new EDXFramework::Model("Modelos//ElfoAnim//Elfo2.obj", "Modelos//ElfoAnim//Elfo.bmp", 1);
-		Elf[2] = new EDXFramework::Model("Modelos//ElfoAnim//Elfo3.obj", "Modelos//ElfoAnim//Elfo.bmp", 1);
-		Elf[3] = new EDXFramework::Model("Modelos//ElfoAnim//Elfo4.obj", "Modelos//ElfoAnim//Elfo.bmp", 1);
-		Elf[4] = new EDXFramework::Model("Modelos//ElfoAnim//Elfo5.obj", "Modelos//ElfoAnim//Elfo.bmp", 1);
+		Elf[0] = new Elfo("Modelos//ElfoAnim//Elfo1.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[1] = new Elfo("Modelos//ElfoAnim//Elfo2.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[2] = new Elfo("Modelos//ElfoAnim//Elfo3.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[3] = new Elfo("Modelos//ElfoAnim//Elfo4.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[4] = new Elfo("Modelos//ElfoAnim//Elfo5.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[5] = new Elfo("Modelos//ElfoAnim//Elfo6.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[6] = new Elfo("Modelos//ElfoAnim//Elfo7.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[7] = new Elfo("Modelos//ElfoAnim//Elfo8.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[8] = new Elfo("Modelos//ElfoAnim//Elfo9.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
 
 		Well = new EDXFramework::Model("Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);
 		Swords = new EDXFramework::Model("Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
@@ -103,9 +105,8 @@ public:
 	void render(HDC hDC)
 	{
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
-		/*poseElf < 10 ? poseElf += 1 : poseElf = 0;
 
-		movElf < 10 ? movElf += 0.1 : movElf = 0;*/
+		/*movElf < 10 ? movElf += 0.1 : movElf = 0;*/
 
 		glMaterialfv(GL_FRONT, GL_AMBIENT, AmbMat);
 
@@ -196,86 +197,33 @@ public:
 		glPopMatrix();
 
 		//Elf
-		switch (poseElf) {
-		case 0: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[0]->Draw();
-			glPopMatrix();
+		switch (Elf[0]->getposeElf()){
+		case 0:{
+			Elf[0]->Animacion();
 		} break;
 		case 1: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[0]->Draw();
-			glPopMatrix();
+			Elf[1]->Animacion();
 		} break;
 		case 2: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[1]->Draw();
-			glPopMatrix();
+			Elf[2]->Animacion();
 		} break;
 		case 3: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[1]->Draw();
-			glPopMatrix();
+			Elf[3]->Animacion();
 		} break;
 		case 4: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[2]->Draw();
-			glPopMatrix();
+			Elf[4]->Animacion();
 		} break;
 		case 5: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[2]->Draw();
-			glPopMatrix();
+			Elf[5]->Animacion();
 		} break;
 		case 6: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[3]->Draw();
-			glPopMatrix();
+			Elf[6]->Animacion();
 		} break;
 		case 7: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[3]->Draw();
-			glPopMatrix();
+			Elf[7]->Animacion();
 		} break;
 		case 8: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[4]->Draw();
-			glPopMatrix();
-		} break;
-		case 9: {
-			glPushMatrix();
-			glTranslatef(0, 21.0f, movElf);
-			glScalef(23, 23, 23);
-			glRotatef(-180, 0, 1, 0);
-			Elf[4]->Draw();
-			glPopMatrix();
+			Elf[8]->Animacion();
 		} break;
 
 		}
@@ -336,6 +284,10 @@ public:
 		delete Elf[2];
 		delete Elf[3];
 		delete Elf[4];
+		delete Elf[5];
+		delete Elf[6];
+		delete Elf[7];
+		delete Elf[8];
 		delete Well;
 		delete Swords;
 		delete Statue;
