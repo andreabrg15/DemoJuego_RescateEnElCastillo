@@ -44,7 +44,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	//Se crea la ventana definida previamente.
 	hwndVentana = CreateWindowEx(NULL,//estilo extendido de ventana
 		"IvanWindow",//puntero al nombre de la clase registrada *visto arriba*
-		"Ventana Proyecto de POO",//puntero al nombre de la ventana
+		"El Castillo Berj",//puntero al nombre de la ventana
 		WS_OVERLAPPEDWINDOW,//estilo de ventana
 		0,//posición horizontal de la ventana
 		0,//posición vertical de la ventana

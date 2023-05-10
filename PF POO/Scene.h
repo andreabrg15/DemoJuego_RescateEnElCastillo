@@ -317,7 +317,6 @@ public:
 			Kitchen->Draw();
 		glPopMatrix();
 
-
 		glPushMatrix();
 		for (int i = 0; i < BILLSIZE; i++)
 			//Aqui puede ir algo en especial, en tu carpeta de HEADER_FILES, el primer archivo es la respuesta.

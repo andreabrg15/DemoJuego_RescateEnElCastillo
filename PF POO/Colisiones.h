@@ -15,9 +15,13 @@ public:
 	}
 
 	bool colisiona(float px, float pz) {
-		if (px > x - rangex && px < x + rangex) {
-			if (pz > z - rangez && pz < z + rangez)
+		if (px > (x - rangex) && px < (x + rangex)) {
+			if (pz > (z - rangez) && pz < (z + rangez)) {
 				return true;
+			}
+			else {
+				return false;
+			}
 		}
 		else {
 			return false;
