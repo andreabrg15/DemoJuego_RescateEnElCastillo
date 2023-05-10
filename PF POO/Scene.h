@@ -70,7 +70,7 @@ public:
 
 		Castle = new EDXFramework::Model(-25.0, 90.0, 2.5, 2.5, "Modelos//Castle//Castle.obj", "Modelos//Castle//Castle.bmp", 1);
 		
-		David = new EDXFramework::Model(-12.0, 0, 2.5, 2.5, "Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
+		David = new EDXFramework::Model(-12.0, 0, 1, 1, "Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
 		Axe = new EDXFramework::Model(10.0, 20.0, 2.5, 2.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
 		Troll = new EDXFramework::Model(10.0, 0, 2.5, 2.5, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
 		Locket = new EDXFramework::Model(-6.0, 10.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
@@ -109,9 +109,7 @@ public:
 		/*if (choque->colisiona(px, pz)) {
 			px = 0;
 		}*/
-		if (David->colisiona(px, pz)) {
-			David->setX(David->getX() + 10);
-		}
+		rebotar(David->colisiona(px, pz));
 
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
 

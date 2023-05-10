@@ -157,10 +157,14 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPara
 			return 0;
 		case 0x44: //D
 			scene->move('r');
+			scene->pxAnt = scene->px;
+			scene->pzAnt = scene->pz;
 			renderiza = true;
 			return 0;
 		case 0x41: //A
 			scene->move('l');
+			scene->pxAnt = scene->px;
+			scene->pzAnt = scene->pz;
 			renderiza = true;
 			return 0;
 		case 0x57: //W

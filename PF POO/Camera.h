@@ -13,7 +13,7 @@ class Camera : public VectorRR
 {
 public:
 	VectorRR posc, dirc;
-	GLdouble px, py, pz, dx, dy, dz, ux, uy, uz;
+	GLdouble px, py, pz, pxAnt, pzAnt, dx, dy, dz, ux, uy, uz;
 
 	float angle = 0, dir = 0; 
 	float viewVectorMag = 0, magX = 0, magZ = 0;
@@ -93,6 +93,13 @@ public:
 	{
 		if (dy > -50 + py)
 			dy -= 1;
+	}
+
+	void rebotar(bool colisiona) {
+		if (colisiona) {
+			px = pxAnt;
+			pz = pzAnt;
+		}
 	}
 };
 #endif
