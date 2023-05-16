@@ -13,6 +13,7 @@
 
 #include "Elfo.h"
 #include "Colisiones.h"
+#include "UI.h"
 
 #define BILLSIZE 50
 
@@ -31,6 +32,7 @@ public:
 	Terrain *terrain;
 	Water *lago;
 	GLfloat AmbMat[4] = { 255, 255, 220, 1 };
+	UI* lifebar;
 
 	/*Construccion*/EDXFramework::Model* Castle;
 	/*1*/EDXFramework::Model* David;
@@ -46,8 +48,42 @@ public:
 
 	Billboard *billBoard[BILLSIZE];
 	Fog* vistaAgua = new Fog();
-	Colisiones* choque = new Colisiones(19.0, -35.0, 2.5, 2.5);
-	
+
+	Colisiones* pared_frente_izq_E;
+	Colisiones* torre_frente_izq_E;
+	Colisiones* pared_frente_izq_izq_E;
+	Colisiones* pared_frente_der_E;
+	Colisiones* torre_frente_der_E;
+	Colisiones* pared_frente_der_der_E;
+	Colisiones* pared_lateral_izq_E;
+	Colisiones* pared_lateral_der_E;
+	Colisiones* pared_atras_izq_E;
+	Colisiones* pared_atras_der_E;
+	Colisiones* torre_atras_izq_E;
+	Colisiones* torre_atras_der_E;
+	Colisiones* pared_lateral_atras_izq_E;
+	Colisiones* pared_lateral_atras_der_E;
+	Colisiones* pared_atras_E;
+	Colisiones* pared_entrada_izq;
+	Colisiones* pared_entrada_der;
+	Colisiones* pared_frente_izq_I;
+	Colisiones* torre_frente_izq_I;
+	Colisiones* pared_frente_izq_izq_I;
+	Colisiones* pared_frente_der_I;
+	Colisiones* torre_frente_der_I;
+	Colisiones* pared_frente_der_der_I;
+	Colisiones* pared_lateral_izq_I;
+	Colisiones* pared_lateral_der_I;
+	Colisiones* pared_atras_izq_I;
+	Colisiones* pared_atras_der_I;
+	Colisiones* torre_atras_izq_I;
+	Colisiones* torre_atras_der_I;
+	Colisiones* pared_lateral_atras_izq_I;
+	Colisiones* pared_lateral_atras_der_I;
+	Colisiones* pared_atras_I;
+	Colisiones* pared_interior_izq;
+	Colisiones* pared_interior_der;
+	Colisiones* pared_interior_atras;
 
 	Scene(HWND hWnd)
 	{
@@ -64,11 +100,13 @@ public:
 		glEnable(GL_LIGHT0);
 		glLightfv(GL_LIGHT0, GL_POSITION, AmbPos);
 
-		lago = new Water(hWnd, L"Imagenes//water.png", L"Imagenes//water.png", 512, 512);
+		lifebar = new UI(hWnd, L"Imagenes//lifebar1.bmp", 192, 48, 800, 100);
+
+		lago = new Water(hWnd, NULL, L"Imagenes//water.png", 512, 512);
 
 		terrain = new Terrain(hWnd, L"Imagenes//terreno.png", L"Imagenes//RockGrassy.jpg", L"Imagenes//RockGrassy.jpg", 400, 400);
 
-		Castle = new EDXFramework::Model(-25.0, 90.0, 2.5, 2.5, "Modelos//Castle//Castle.obj", "Modelos//Castle//Castle.bmp", 1);
+		Castle = new EDXFramework::Model(-25.0, 90.0, 2.5, 2.5, "Modelos//Castle//Castle.obj", "Modelos//Castle//Castle2.bmp", 1);
 		
 		David = new EDXFramework::Model(-12.0, 0, 1, 1, "Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
 		Axe = new EDXFramework::Model(10.0, 20.0, 2.5, 2.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
@@ -91,6 +129,43 @@ public:
 		Statue = new EDXFramework::Model(20.0, 20.0, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
 		Kitchen = new EDXFramework::Model(18.0, 20.0, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
 
+		//Colisiones del castillo (35):
+		pared_frente_izq_E = new Colisiones(-8.96, 58.21, 10.0, 0.5);
+		torre_frente_izq_E = new Colisiones(4.58, 57.8, 5.2, 5.0);
+		pared_frente_izq_izq_E = new Colisiones(25.79, 63.70, 18.0, 0.5);
+		pared_frente_der_E = new Colisiones(-41.58, 61.39, 10.0, 0.5);
+		torre_frente_der_E = new Colisiones(-54.57, 56.51, 5.2, 5.0);
+		pared_frente_der_der_E = new Colisiones(-75.92, 62.3, 18.0, 0.5);
+		pared_lateral_izq_E = new Colisiones(45.30, 90.92, 0.5, 28.0);
+		pared_lateral_der_E = new Colisiones(-96.37, 89.76, 0.5, 28.0);
+		pared_atras_izq_E = new Colisiones(26.14, 118.56, 18.0, 0.5);
+		pared_atras_der_E = new Colisiones(-75.82, 117.42, 18.0, 0.5);
+		torre_atras_izq_E = new Colisiones(12.7, 120.6, 7.0, 6.0);
+		torre_atras_der_E = new Colisiones(-62.91, 119.98, 8.7, 6.0);
+		pared_lateral_atras_izq_E = new Colisiones(2.76, 141.28, 0.5, 18.0); 
+		pared_lateral_atras_der_E = new Colisiones(-53.3, 141.67, 0.5, 18.0); 
+		pared_atras_E = new Colisiones(-25.07, 162.02, 28.0, 0.5);
+		pared_entrada_izq = new Colisiones(-20.57, 65.07, 3.0, 5.2);
+		pared_entrada_der = new Colisiones(-29.0, 65.67, 3.0, 5.2);
+		pared_frente_izq_I = new Colisiones(-8.96, 71.15, 10.0, 0.5);
+		torre_frente_izq_I = new Colisiones(4.58, 71.15, 5.2, 5.0);
+		pared_frente_izq_izq_I = new Colisiones(25.79, 71.15, 18.0, 0.5);
+		pared_frente_der_I = new Colisiones(-41.58, 71.15, 10.0, 0.5);
+		torre_frente_der_I = new Colisiones(-54.57, 71.15, 5.2, 5.0);
+		pared_frente_der_der_I = new Colisiones(-75.92, 71.15, 18.0, 0.5);
+		pared_lateral_izq_I = new Colisiones(33.0, 90.92, 0.5, 28.0);
+		pared_lateral_der_I = new Colisiones(-83.1, 89.76, 0.5, 28.0);
+		pared_atras_izq_I = new Colisiones(26.14, 111.26, 18.0, 3.0);
+		pared_atras_der_I = new Colisiones(-75.82, 111.26, 18.0, 3.0);
+		torre_atras_izq_I = new Colisiones(2.6, 120.6, 7.0, 6.0);
+		torre_atras_der_I = new Colisiones(-53.0, 119.98, 8.7, 6.0);
+		pared_lateral_atras_izq_I = new Colisiones(-7.45, 141.28, 0.5, 18.0);
+		pared_lateral_atras_der_I = new Colisiones(-43.19, 141.67, 0.5, 18.0);
+		pared_atras_I = new Colisiones(-25.07, 149.32, 28.0, 0.5);
+		pared_interior_izq = new Colisiones(10.0, 83.2, 2.0, 16.0);
+		pared_interior_der = new Colisiones(-59.0, 99.17, 2.0, 16.0);
+		pared_interior_atras = new Colisiones(-15.19, 125.0, 18.5, 2.0);
+
 		Billboards(billBoard, hWnd);
 
 		cameraInitialize();
@@ -106,9 +181,41 @@ public:
 
 	void render(HDC hDC)
 	{
-		/*if (choque->colisiona(px, pz)) {
-			px = 0;
-		}*/
+		rebotar(pared_frente_izq_E->colisiona(px, pz));
+		rebotar(torre_frente_izq_E->colisiona(px, pz));
+		rebotar(pared_frente_izq_izq_E->colisiona(px, pz));
+		rebotar(pared_frente_der_E->colisiona(px, pz));
+		rebotar(torre_frente_der_E->colisiona(px, pz));
+		rebotar(pared_frente_der_der_E->colisiona(px, pz));
+		rebotar(pared_lateral_izq_E->colisiona(px, pz));
+		rebotar(pared_lateral_der_E->colisiona(px, pz));
+		rebotar(pared_atras_izq_E->colisiona(px, pz));
+		rebotar(pared_atras_der_E->colisiona(px, pz));
+		rebotar(torre_atras_izq_E->colisiona(px, pz));
+		rebotar(torre_atras_der_E->colisiona(px, pz));
+		rebotar(pared_lateral_atras_izq_E->colisiona(px, pz));
+		rebotar(pared_lateral_atras_der_E->colisiona(px, pz));
+		rebotar(pared_atras_E->colisiona(px, pz));
+		rebotar(pared_entrada_izq->colisiona(px, pz));
+		rebotar(pared_entrada_der->colisiona(px, pz));
+		rebotar(pared_frente_izq_I->colisiona(px, pz));
+		rebotar(torre_frente_izq_I->colisiona(px, pz));
+		rebotar(pared_frente_izq_izq_I->colisiona(px, pz));
+		rebotar(pared_frente_der_I->colisiona(px, pz));
+		rebotar(torre_frente_der_I->colisiona(px, pz));
+		rebotar(pared_frente_der_der_I->colisiona(px, pz));
+		rebotar(pared_lateral_izq_I->colisiona(px, pz));
+		rebotar(pared_lateral_der_I->colisiona(px, pz));
+		rebotar(pared_atras_izq_I->colisiona(px, pz));
+		rebotar(pared_atras_der_I->colisiona(px, pz));
+		rebotar(torre_atras_izq_I->colisiona(px, pz));
+		rebotar(torre_atras_der_I->colisiona(px, pz));
+		rebotar(pared_lateral_atras_izq_I->colisiona(px, pz));
+		rebotar(pared_lateral_atras_der_I->colisiona(px, pz));
+		rebotar(pared_atras_I->colisiona(px, pz));
+		rebotar(pared_interior_izq->colisiona(px, pz));
+		rebotar(pared_interior_der->colisiona(px, pz));
+		rebotar(pared_interior_atras->colisiona(px, pz));
 		rebotar(David->colisiona(px, pz));
 
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
@@ -176,7 +283,7 @@ public:
 
 		//Axe
 		glPushMatrix();
-			glTranslatef(Axe->getX(), 23.0f, Axe->getZ());
+			glTranslatef(Axe->getX(), 23.0, Axe->getZ());
 			glScalef(9, 9, 9);
 			Axe->Draw();
 		glPopMatrix();
@@ -322,7 +429,6 @@ public:
 			//Aqui puede ir algo en especial, en tu carpeta de HEADER_FILES, el primer archivo es la respuesta.
 		glPopMatrix();
 
-
 		SwapBuffers(hDC);
 		
 	}
@@ -332,7 +438,43 @@ public:
 		//NO OLVIDES PONER AQUI TODOS TUS PUNTEROS
 		delete skyDome;
 		delete terrain;
-		delete lago;
+		delete vistaAgua;
+		delete lifebar;
+		delete pared_frente_izq_E;
+		delete torre_frente_izq_E;
+		delete pared_frente_izq_izq_E;
+		delete pared_frente_der_E;
+		delete torre_frente_der_E;
+		delete pared_frente_der_der_E;
+		delete pared_lateral_izq_E;
+		delete pared_lateral_der_E;
+		delete pared_atras_izq_E;
+		delete pared_atras_der_E;
+		delete torre_atras_izq_E;
+		delete torre_atras_der_E;
+		delete pared_lateral_atras_izq_E;
+		delete pared_lateral_atras_der_E;
+		delete pared_atras_E;
+		delete pared_entrada_izq;
+		delete pared_entrada_der;
+		delete pared_frente_izq_I;
+		delete torre_frente_izq_I;
+		delete pared_frente_izq_izq_I;
+		delete pared_frente_der_I;
+		delete torre_frente_der_I;
+		delete pared_frente_der_der_I;
+		delete pared_lateral_izq_I;
+		delete pared_lateral_der_I;
+		delete pared_atras_izq_I;
+		delete pared_atras_der_I;
+		delete torre_atras_izq_I;
+		delete torre_atras_der_I;
+		delete pared_lateral_atras_izq_I;
+		delete pared_lateral_atras_der_I;
+		delete pared_atras_I;
+		delete pared_interior_izq;
+		delete pared_interior_der;
+		delete pared_interior_atras;
 		delete Castle;
 		delete David;
 		delete Axe;

@@ -7,7 +7,7 @@
 class Fog
 {
 public:
-	GLfloat Color[4] = {0, 0, 0.3, 1};
+	GLfloat Color[4] = {0, 0, 0.25, 0.25};
 	GLfloat density = 1;
 	void draw() {
 		glEnable(GL_DEPTH_TEST);

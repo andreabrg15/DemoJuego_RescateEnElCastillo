@@ -44,7 +44,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	//Se crea la ventana definida previamente.
 	hwndVentana = CreateWindowEx(NULL,//estilo extendido de ventana
 		"IvanWindow",//puntero al nombre de la clase registrada *visto arriba*
-		"El Castillo Berj",//puntero al nombre de la ventana
+		"El Castillo Serv",//puntero al nombre de la ventana
 		WS_OVERLAPPEDWINDOW,//estilo de ventana
 		0,//posición horizontal de la ventana
 		0,//posición vertical de la ventana
@@ -55,8 +55,8 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		hInstance,//manejador de la instancia de la aplicación
 		NULL);//puntero a los datos de creación de la ventana
 
-	ShowWindow(hwndVentana, nCmdShow);//Muestra la ventana creada
 
+	ShowWindow(hwndVentana, nCmdShow);//Muestra la ventana creada
 	
 	ShowWindow(hInfo, SW_SHOW);
 	
@@ -89,8 +89,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		{
 			if (renderiza)
 			{
-				
-				
 				scene->render(hContextoVentana);
 				renderiza = false;
 				if (gamPad->IsConnected())
@@ -174,6 +172,10 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPara
 		case 0x53: //S
 			scene->move('b');
 			renderiza = true;
+			return 0;
+		case 0x49: //I
+			while (GetAsyncKeyState(0x49))
+				scene->lifebar->Draw();
 			return 0;
 		}
 		break;
