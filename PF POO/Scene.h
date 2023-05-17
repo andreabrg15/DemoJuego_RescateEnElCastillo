@@ -40,11 +40,14 @@ public:
 	/*3*/EDXFramework::Model* Troll;
 	/*4*/EDXFramework::Model* Locket;
 	/*5*/EDXFramework::Model* Table;
-	/*6*/ Elfo* Elf[9];
+	/*6*/ Elfo* Elf[10];
 	/*7*/EDXFramework::Model* Well;
+		EDXFramework::Model* Bucket;
 	/*8*/EDXFramework::Model* Swords;
 	/*9*/EDXFramework::Model* Statue;
 	/*10*/EDXFramework::Model* Kitchen;
+
+	bool tomarcubeta = false;
 
 	Billboard *billBoard[BILLSIZE];
 	Fog* vistaAgua = new Fog();
@@ -108,23 +111,25 @@ public:
 
 		Castle = new EDXFramework::Model(-25.0, 90.0, 2.5, 2.5, "Modelos//Castle//Castle.obj", "Modelos//Castle//Castle2.bmp", 1);
 		
-		David = new EDXFramework::Model(-12.0, 0, 1, 1, "Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
-		Axe = new EDXFramework::Model(10.0, 20.0, 2.5, 2.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
-		Troll = new EDXFramework::Model(10.0, 0, 2.5, 2.5, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
+		David = new EDXFramework::Model(-12.0, 0, 1.65, 1.65, "Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
+		Axe = new EDXFramework::Model(10.0, 20.0, 1.5, 0.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
+		Troll = new EDXFramework::Model(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
 		Locket = new EDXFramework::Model(-6.0, 10.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
 		Table = new EDXFramework::Model(19.0, -35.0, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
-		Elf[0] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo1.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[1] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo2.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[2] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo3.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[3] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo4.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[4] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo5.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[5] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo6.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[6] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo7.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[7] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo8.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
-		Elf[8] = new Elfo(0, 0, 2.5, 2.5, "Modelos//ElfoAnim//Elfo9.obj", "Modelos//ElfoAnim//Elfo.bmp", 1, 0);
+		Elf[0] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo1.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[1] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo2.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[2] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo3.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[3] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo4.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[4] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo5.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[5] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo6.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[6] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo7.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[7] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo8.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[8] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo9.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[9] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo10.obj", "Modelos//Elfo//Elfo.bmp", 1);
 
 		Well = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
+		Bucket = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Cubeta//Cubeta.obj", "Modelos//Cubeta//Cubeta.bmp", 1);
 		Swords = new EDXFramework::Model(14.0, 20.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
 		Statue = new EDXFramework::Model(20.0, 20.0, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
 		Kitchen = new EDXFramework::Model(18.0, 20.0, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
@@ -217,10 +222,12 @@ public:
 		rebotar(pared_interior_der->colisiona(px, pz));
 		rebotar(pared_interior_atras->colisiona(px, pz));
 		rebotar(David->colisiona(px, pz));
+		rebotar(Axe->colisiona(px, pz));
+		rebotar(Troll->colisiona(px, pz));
+		if (Well->colisiona(px, pz))
+			tomarcubeta = true;
 
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
-
-		/*movElf < 10 ? movElf += 0.1 : movElf = 0;*/
 
 		glMaterialfv(GL_FRONT, GL_AMBIENT, AmbMat);
 
@@ -298,7 +305,7 @@ public:
 
 		//Locket
 		glPushMatrix();
-			glTranslatef(Locket->getX(), 5.0f, Locket->getZ());
+			glTranslatef(Locket->getX(), 1.5f, Locket->getZ());
 			glScalef(18, 18, 18);
 			Locket->Draw();
 		glPopMatrix();
@@ -393,6 +400,15 @@ public:
 		case 26: {
 			Elf[8]->Animacion();
 		} break;
+		case 27: {
+			Elf[9]->Animacion();
+		} break;
+		case 28: {
+			Elf[9]->Animacion();
+		} break;
+		case 29: {
+			Elf[9]->Animacion();
+		} break;
 
 		}
 
@@ -402,6 +418,15 @@ public:
 			glScalef(1.2, 1.2, 1.2);
 			Well->Draw();
 		glPopMatrix();
+
+		if (tomarcubeta) {
+			glPushMatrix();
+			glTranslatef(px + 5, py - 6.8, pz + 5);
+			glRotatef(angle, 0, 1, 0);
+			glScalef(2.0, 2.0, 2.0);
+			Bucket->Draw();
+			glPopMatrix();
+		}
 
 		//Swords
 		glPushMatrix();
@@ -490,7 +515,9 @@ public:
 		delete Elf[6];
 		delete Elf[7];
 		delete Elf[8];
+		delete Elf[9];
 		delete Well;
+		delete Bucket;
 		delete Swords;
 		delete Statue;
 		delete Kitchen;
