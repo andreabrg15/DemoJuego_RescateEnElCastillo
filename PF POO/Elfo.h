@@ -13,6 +13,8 @@ public:
 	Elfo(float _x, float _z, float _rangex, float _rangez, string modelPath, string texturePath, bool mode) :Enemigos(_x, _z, _rangex, _rangez, modelPath, texturePath, mode)
 	{}
 	void Animacion() {
+		this->setX(AnimX);
+
 		if (poseElf < 29) {
 			poseElf++;
 		}
@@ -37,8 +39,8 @@ public:
 		}
 
 		glPushMatrix();
-		glTranslatef(AnimX, 19.0f, this->getZ());
-		glScalef(30, 30, 30);
+		glTranslatef(AnimX, 18.5f, this->getZ());
+		glScalef(32, 32, 32);
 		if (!voltear) {
 			glRotatef(-90, 0, 1, 0);
 		}
@@ -50,7 +52,6 @@ public:
 	}
 
 	int getposeElf() { return poseElf; }
-	float getAnimX() { return AnimX; }
 };
 
 int Elfo::poseElf = 0;

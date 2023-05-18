@@ -86,6 +86,7 @@
     <ClCompile Include="Model.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Amigo.h" />
     <ClInclude Include="Animados.h" />
     <ClInclude Include="Billboard.h" />
     <ClInclude Include="BMPLoader.h" />

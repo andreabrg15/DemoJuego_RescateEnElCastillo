@@ -11,6 +11,7 @@
 #include "Fog.h"
 #include "Camera.h"
 
+#include "Amigo.h"
 #include "Elfo.h"
 #include "Colisiones.h"
 #include "UI.h"
@@ -35,7 +36,7 @@ public:
 	UI* lifebar;
 
 	/*Construccion*/EDXFramework::Model* Castle;
-	/*1*/EDXFramework::Model* David;
+	/*1*/Amigo* Friend[12];
 	/*2*/EDXFramework::Model* Axe;
 	/*3*/EDXFramework::Model* Troll;
 	/*4*/EDXFramework::Model* Locket;
@@ -48,6 +49,7 @@ public:
 	/*10*/EDXFramework::Model* Kitchen;
 
 	bool tomarcubeta = false;
+	bool salvar = false;
 
 	Billboard *billBoard[BILLSIZE];
 	Fog* vistaAgua = new Fog();
@@ -111,22 +113,34 @@ public:
 
 		Castle = new EDXFramework::Model(-25.0, 90.0, 2.5, 2.5, "Modelos//Castle//Castle.obj", "Modelos//Castle//Castle2.bmp", 1);
 		
-		David = new EDXFramework::Model(-12.0, 0, 1.65, 1.65, "Modelos//David//David.obj", "Modelos//David//David.bmp", 1);
+		Friend[0] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager1.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[1] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager2.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[2] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager3.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[3] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager4.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[4] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager5.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[5] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager6.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[6] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager7.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[7] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager8.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[8] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager9.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[9] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager10.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[10] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager11.obj", "Modelos//Amigo//villager.bmp", 1);
+		Friend[11] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager12.obj", "Modelos//Amigo//villager.bmp", 1);
+
 		Axe = new EDXFramework::Model(10.0, 20.0, 1.5, 0.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
 		Troll = new EDXFramework::Model(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
 		Locket = new EDXFramework::Model(-6.0, 10.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
 		Table = new EDXFramework::Model(19.0, -35.0, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
-		Elf[0] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo1.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[1] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo2.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[2] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo3.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[3] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo4.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[4] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo5.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[5] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo6.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[6] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo7.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[7] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo8.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[8] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo9.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[9] = new Elfo(Elf[0]->getAnimX(), 46, 2.5, 2.5, "Modelos//Elfo//Elfo10.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[0] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo1.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[1] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo2.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[2] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo3.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[3] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo4.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[4] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo5.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[5] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo6.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[6] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo7.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[7] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo8.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[8] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo9.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[9] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo10.obj", "Modelos//Elfo//Elfo.bmp", 1);
 
 		Well = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
 		Bucket = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Cubeta//Cubeta.obj", "Modelos//Cubeta//Cubeta.bmp", 1);
@@ -221,11 +235,15 @@ public:
 		rebotar(pared_interior_izq->colisiona(px, pz));
 		rebotar(pared_interior_der->colisiona(px, pz));
 		rebotar(pared_interior_atras->colisiona(px, pz));
-		rebotar(David->colisiona(px, pz));
 		rebotar(Axe->colisiona(px, pz));
 		rebotar(Troll->colisiona(px, pz));
-		if (Well->colisiona(px, pz))
+		rebotar(Elf[0]->colisiona(px, pz));
+		if (Well->colisiona(px, pz)) {
 			tomarcubeta = true;
+		}
+		if (Friend[0]->colisiona(px, pz)) {
+			salvar = true;
+		}
 
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
 
@@ -280,13 +298,128 @@ public:
 			Castle->Draw();
 		glPopMatrix();
 
-		//David
-		glPushMatrix();
-			glTranslatef(David->getX(), 21.0f, David->getZ());
-			glScalef(0.05, 0.05, 0.05);
-			glRotatef(-180, 0, 1, 0);
-			David->Draw();
-		glPopMatrix();
+		//Friend
+		if (salvar) {
+			switch (Friend[0]->getposeFriend()) {
+			case 0: {
+				Friend[0]->Animacion();
+			} break;
+			case 1: {
+				Friend[0]->Animacion();
+			} break;
+			case 2: {
+				Friend[0]->Animacion();
+			} break;
+			case 3: {
+				Friend[1]->Animacion();
+			} break;
+			case 4: {
+				Friend[1]->Animacion();
+			} break;
+			case 5: {
+				Friend[1]->Animacion();
+			} break;
+			case 6: {
+				Friend[2]->Animacion();
+			} break;
+			case 7: {
+				Friend[2]->Animacion();
+			} break;
+			case 8: {
+				Friend[2]->Animacion();
+			} break;
+			case 9: {
+				Friend[3]->Animacion();
+			} break;
+			case 10: {
+				Friend[3]->Animacion();
+			} break;
+			case 11: {
+				Friend[3]->Animacion();
+			} break;
+			case 12: {
+				Friend[4]->Animacion();
+			} break;
+			case 13: {
+				Friend[4]->Animacion();
+			} break;
+			case 14: {
+				Friend[4]->Animacion();
+			} break;
+			case 15: {
+				Friend[5]->Animacion();
+			} break;
+			case 16: {
+				Friend[5]->Animacion();
+			} break;
+			case 17: {
+				Friend[5]->Animacion();
+			} break;
+			case 18: {
+				Friend[6]->Animacion();
+			} break;
+			case 19: {
+				Friend[6]->Animacion();
+			} break;
+			case 20: {
+				Friend[6]->Animacion();
+			} break;
+			case 21: {
+				Friend[7]->Animacion();
+			} break;
+			case 22: {
+				Friend[7]->Animacion();
+			} break;
+			case 23: {
+				Friend[7]->Animacion();
+			} break;
+			case 24: {
+				Friend[8]->Animacion();
+			} break;
+			case 25: {
+				Friend[8]->Animacion();
+			} break;
+			case 26: {
+				Friend[8]->Animacion();
+			} break;
+			case 27: {
+				Friend[9]->Animacion();
+			} break;
+			case 28: {
+				Friend[9]->Animacion();
+			} break;
+			case 29: {
+				Friend[9]->Animacion();
+			} break;
+			case 30: {
+				Friend[10]->Animacion();
+			} break;
+			case 31: {
+				Friend[10]->Animacion();
+			} break;
+			case 32: {
+				Friend[10]->Animacion();
+			} break;
+			case 33: {
+				Friend[11]->Animacion();
+			} break;
+			case 34: {
+				Friend[11]->Animacion();
+			} break;
+			case 35: {
+				Friend[11]->Animacion();
+			} break;
+
+			}
+		}
+		else {
+			glPushMatrix();
+			glTranslatef(Friend[0]->getX(), 18.5, Friend[0]->getZ());
+			glScalef(2, 2, 2);
+			glRotatef(-90, 0, 1, 0);
+			Friend[0]->Draw();
+			glPopMatrix();
+		}
 
 		//Axe
 		glPushMatrix();
@@ -297,8 +430,8 @@ public:
 
 		//Troll
 		glPushMatrix();
-			glTranslatef(Troll->getX(), 21.0f, Troll->getZ());
-			glScalef(5, 5, 5);
+			glTranslatef(Troll->getX(), 18.5f, Troll->getZ());
+			glScalef(6.5, 6.5, 6.5);
 			glRotatef(-180, 0, 1, 0);
 			Troll->Draw();
 		glPopMatrix();
@@ -312,7 +445,7 @@ public:
 
 		//Table
 		glPushMatrix();
-			glTranslatef(Table->getX(), 21.0f, Table->getZ());
+			glTranslatef(Table->getX(), 19.0f, Table->getZ());
 			glScalef(12, 12, 12);
 			Table->Draw();
 		glPopMatrix();
@@ -414,8 +547,8 @@ public:
 
 		//Well
 		glPushMatrix();
-			glTranslatef(Well->getX(), 22.0f, Well->getZ());
-			glScalef(1.2, 1.2, 1.2);
+			glTranslatef(Well->getX(), 20.0f, Well->getZ());
+			glScalef(1.8, 1.8, 1.8);
 			Well->Draw();
 		glPopMatrix();
 
@@ -501,7 +634,18 @@ public:
 		delete pared_interior_der;
 		delete pared_interior_atras;
 		delete Castle;
-		delete David;
+		delete Friend[0];
+		delete Friend[1];
+		delete Friend[2];
+		delete Friend[3];
+		delete Friend[4];
+		delete Friend[5];
+		delete Friend[6];
+		delete Friend[7];
+		delete Friend[8];
+		delete Friend[9];
+		delete Friend[10];
+		delete Friend[11];
 		delete Axe;
 		delete Troll;
 		delete Locket;
