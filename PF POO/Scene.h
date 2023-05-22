@@ -13,6 +13,7 @@
 
 #include "Amigo.h"
 #include "Elfo.h"
+#include "Hacha.h"
 #include "Colisiones.h"
 #include "UI.h"
 
@@ -37,7 +38,7 @@ public:
 
 	/*Construccion*/EDXFramework::Model* Castle;
 	/*1*/Amigo* Friend[12];
-	/*2*/EDXFramework::Model* Axe;
+	/*2*/ Hacha* Axe;
 	/*3*/EDXFramework::Model* Troll;
 	/*4*/EDXFramework::Model* Locket;
 	/*5*/EDXFramework::Model* Table;
@@ -128,7 +129,7 @@ public:
 		Friend[10] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager11.obj", "Modelos//Amigo//villager.bmp", 1);
 		Friend[11] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager12.obj", "Modelos//Amigo//villager.bmp", 1);
 
-		Axe = new EDXFramework::Model(10.0, 20.0, 1.5, 0.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
+		Axe = new Hacha(-75, 84, 1.5, 0.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
 		Troll = new EDXFramework::Model(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
 		Locket = new EDXFramework::Model(-118, 8.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
 		Table = new EDXFramework::Model(-40, 129, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
@@ -426,11 +427,7 @@ public:
 		}
 
 		//Axe
-		glPushMatrix();
-			glTranslatef(Axe->getX(), 23.0, Axe->getZ());
-			glScalef(9, 9, 9);
-			Axe->Draw();
-		glPopMatrix();
+		Axe->Animacion();
 
 		//Troll
 		glPushMatrix();
