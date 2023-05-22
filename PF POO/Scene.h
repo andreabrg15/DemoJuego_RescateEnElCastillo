@@ -47,6 +47,8 @@ public:
 	/*8*/EDXFramework::Model* Swords;
 	/*9*/EDXFramework::Model* Statue;
 	/*10*/EDXFramework::Model* Kitchen;
+	/*11*/EDXFramework::Model* Cart;
+	/*12*/EDXFramework::Model* Tree;
 
 	bool tomarcubeta = false;
 	bool salvar = false;
@@ -128,8 +130,8 @@ public:
 
 		Axe = new EDXFramework::Model(10.0, 20.0, 1.5, 0.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
 		Troll = new EDXFramework::Model(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
-		Locket = new EDXFramework::Model(-6.0, 10.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
-		Table = new EDXFramework::Model(19.0, -35.0, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
+		Locket = new EDXFramework::Model(-118, 8.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
+		Table = new EDXFramework::Model(-40, 129, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
 		Elf[0] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo1.obj", "Modelos//Elfo//Elfo.bmp", 1);
 		Elf[1] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo2.obj", "Modelos//Elfo//Elfo.bmp", 1);
@@ -142,11 +144,13 @@ public:
 		Elf[8] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo9.obj", "Modelos//Elfo//Elfo.bmp", 1);
 		Elf[9] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo10.obj", "Modelos//Elfo//Elfo.bmp", 1);
 
-		Well = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
+		Well = new EDXFramework::Model(32.0, 15, 2.5, 2.5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
 		Bucket = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Cubeta//Cubeta.obj", "Modelos//Cubeta//Cubeta.bmp", 1);
 		Swords = new EDXFramework::Model(14.0, 20.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
-		Statue = new EDXFramework::Model(20.0, 20.0, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
-		Kitchen = new EDXFramework::Model(18.0, 20.0, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
+		Statue = new EDXFramework::Model(-55, 104, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
+		Kitchen = new EDXFramework::Model(0, 86, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
+		Cart = new EDXFramework::Model(35, -40, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
+		Tree = new EDXFramework::Model(-120, 15, 2.5, 2.5, "Modelos//Arbol//Arbol.obj", "Modelos//Arbol//Arbol.bmp", 1);
 
 		//Colisiones del castillo (35):
 		pared_frente_izq_E = new Colisiones(-8.96, 58.21, 10.0, 0.5);
@@ -446,6 +450,7 @@ public:
 		//Table
 		glPushMatrix();
 			glTranslatef(Table->getX(), 19.0f, Table->getZ());
+			glRotatef(90, 0, 1, 0);
 			glScalef(12, 12, 12);
 			Table->Draw();
 		glPopMatrix();
@@ -570,16 +575,33 @@ public:
 
 		//Statue
 		glPushMatrix();
-			glTranslatef(Statue->getX(), 22.0f, Statue->getZ());
-			glScalef(1.15, 1.15, 1.15);
+			glTranslatef(Statue->getX(), 19.0f, Statue->getZ());
+			glScalef(1.8, 1.8, 1.8);
+			glRotatef(90, 0, 1, 0);
 			Statue->Draw();
 		glPopMatrix();
 
 		//Kitchen   
 		glPushMatrix();
-			glTranslatef(Kitchen->getX(), 23.0f, Kitchen->getZ());
-			glScalef(1.4, 1.4, 1.4);
+			glTranslatef(Kitchen->getX(), 21.0f, Kitchen->getZ());
+			glScalef(1.5, 1.5, 1.5);
+			glRotatef(90, 0, 1, 0);
 			Kitchen->Draw();
+		glPopMatrix();
+
+		//Cart
+		glPushMatrix();
+			glTranslatef(Cart->getX(), 18.5f, Cart->getZ());
+			glScalef(3.9, 3.9, 3.9);
+			glRotatef(60, 0, 1, 0);
+			Cart->Draw();
+		glPopMatrix();
+
+		//Tree
+		glPushMatrix();
+			glTranslatef(Tree->getX(), 18.5f, Tree->getZ());
+			glScalef(2.5, 2.5, 2.5);
+			Tree->Draw();
 		glPopMatrix();
 
 		glPushMatrix();
@@ -665,6 +687,8 @@ public:
 		delete Swords;
 		delete Statue;
 		delete Kitchen;
+		delete Cart;
+		delete Tree;
 	}
 };
 #endif
