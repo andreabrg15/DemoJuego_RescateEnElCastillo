@@ -97,6 +97,7 @@
     <ClInclude Include="Enemigos.h" />
     <ClInclude Include="Espada.h" />
     <ClInclude Include="Hacha.h" />
+    <ClInclude Include="Libro.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="GamePadRR.h" />
     <ClInclude Include="glew.h" />
