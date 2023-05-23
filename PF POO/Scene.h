@@ -18,6 +18,7 @@
 #include "Libro.h"
 #include "Colisiones.h"
 #include "UI.h"
+#include <ctime>
 
 #define BILLSIZE 50
 
@@ -98,8 +99,13 @@ public:
 	Colisiones* pared_interior_der;
 	Colisiones* pared_interior_atras;
 
+	int randNum;
+
 	Scene(HWND hWnd)
 	{
+		srand(time(NULL)); //Semilla de numeros aleatorios
+		randNum = rand() % ((35) + 1 - (-26)) + (-26);
+
 		this->hWnd = hWnd;
 		skyIndex = lightIndex, skyRotation = 0;
 		
@@ -155,7 +161,7 @@ public:
 		Swords = new Espada(30.0, 100.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
 		Statue = new EDXFramework::Model(-55, 104, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
 		Kitchen = new EDXFramework::Model(0, 75, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
-		Cart = new EDXFramework::Model(35, -40, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
+		Cart = new EDXFramework::Model(randNum, -35, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
 		Tree = new EDXFramework::Model(-120, 15, 2.5, 2.5, "Modelos//Arbol//Arbol.obj", "Modelos//Arbol//Arbol.bmp", 1);
 		Casserole = new EDXFramework::Model(-10, 75, 2.5, 2.5, "Modelos//Cazuela//Cazuela.obj", "Modelos//Cazuela//Cazuela.bmp", 1);
 		Barrel = new EDXFramework::Model(32, 75, 2.5, 2.5, "Modelos//Barril//Barril.obj", "Modelos//Barril//Barril.bmp", 1);
