@@ -110,6 +110,9 @@
     <ClInclude Include="Libro.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Troll.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PF POO.rc">

@@ -110,6 +110,7 @@
     <ClInclude Include="ShaderDemo.h" />
     <ClInclude Include="SkyDome.h" />
     <ClInclude Include="Terrain.h" />
+    <ClInclude Include="Troll.h" />
     <ClInclude Include="UI.h" />
     <ClInclude Include="VectorRR.h" />
     <ClInclude Include="Water.h" />

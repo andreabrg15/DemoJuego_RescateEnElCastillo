@@ -16,6 +16,7 @@
 #include "Hacha.h"
 #include "Espada.h"
 #include "Libro.h"
+#include "Troll.h"
 #include "Colisiones.h"
 #include "UI.h"
 #include <ctime>
@@ -42,7 +43,7 @@ public:
 	/*Construccion*/EDXFramework::Model* Castle;
 	/*1*/Amigo* Friend[12];
 	/*2*/ Hacha* Axe;
-	/*3*/EDXFramework::Model* Troll;
+	/*3*/ Troll* Trolls[7];
 	/*4*/EDXFramework::Model* Locket;
 	/*5*/EDXFramework::Model* Table;
 	/*6*/ Elfo* Elf[10];
@@ -104,7 +105,7 @@ public:
 	Scene(HWND hWnd)
 	{
 		srand(time(NULL)); //Semilla de numeros aleatorios
-		randNum = rand() % ((35) + 1 - (-26)) + (-26);
+		randNum = rand() % (52 + 1 - (-26)) + (-26);
 
 		this->hWnd = hWnd;
 		skyIndex = lightIndex, skyRotation = 0;
@@ -141,7 +142,15 @@ public:
 		Friend[11] = new Amigo(-11.21, 141.85, 20, 20, "Modelos//Amigo//villager12.obj", "Modelos//Amigo//villager.bmp", 1);
 
 		Axe = new Hacha(-75, 84, 1.5, 0.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
-		Troll = new EDXFramework::Model(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll.obj", "Modelos//Troll//Troll.bmp", 1);
+		
+		Trolls[0] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll1.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[1] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll2.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[2] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll3.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[3] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll4.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[4] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll5.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[5] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll6.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[6] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll7.obj", "Modelos//Troll//Troll.bmp", 1);
+		
 		Locket = new EDXFramework::Model(-118, 8.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
 		Table = new EDXFramework::Model(-40, 129, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
@@ -161,7 +170,7 @@ public:
 		Swords = new Espada(30.0, 100.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
 		Statue = new EDXFramework::Model(-55, 104, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
 		Kitchen = new EDXFramework::Model(0, 75, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
-		Cart = new EDXFramework::Model(randNum, -35, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
+		Cart = new EDXFramework::Model(randNum, -25, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
 		Tree = new EDXFramework::Model(-120, 15, 2.5, 2.5, "Modelos//Arbol//Arbol.obj", "Modelos//Arbol//Arbol.bmp", 1);
 		Casserole = new EDXFramework::Model(-10, 75, 2.5, 2.5, "Modelos//Cazuela//Cazuela.obj", "Modelos//Cazuela//Cazuela.bmp", 1);
 		Barrel = new EDXFramework::Model(32, 75, 2.5, 2.5, "Modelos//Barril//Barril.obj", "Modelos//Barril//Barril.bmp", 1);
@@ -255,7 +264,7 @@ public:
 		rebotar(pared_interior_der->colisiona(px, pz));
 		rebotar(pared_interior_atras->colisiona(px, pz));
 		rebotar(Axe->colisiona(px, pz));
-		rebotar(Troll->colisiona(px, pz));
+		rebotar(Trolls[0]->colisiona(px, pz));
 		rebotar(Elf[0]->colisiona(px, pz));
 		if (Well->colisiona(px, pz)) {
 			tomarcubeta = true;
@@ -450,12 +459,72 @@ public:
 		Axe->Animacion();
 
 		//Troll
-		glPushMatrix();
-			glTranslatef(Troll->getX(), 18.5f, Troll->getZ());
-			glScalef(6.5, 6.5, 6.5);
-			glRotatef(-180, 0, 1, 0);
-			Troll->Draw();
-		glPopMatrix();
+		switch (Trolls[0]->getposeTroll()) {
+		case 0: {
+			Trolls[0]->Animacion();
+		} break;
+		case 1: {
+			Trolls[0]->Animacion();
+		} break;
+		case 2: {
+			Trolls[0]->Animacion();
+		} break;
+		case 3: {
+			Trolls[1]->Animacion();
+		} break;
+		case 4: {
+			Trolls[1]->Animacion();
+		} break;
+		case 5: {
+			Trolls[1]->Animacion();
+		} break;
+		case 6: {
+			Trolls[2]->Animacion();
+		} break;
+		case 7: {
+			Trolls[2]->Animacion();
+		} break;
+		case 8: {
+			Trolls[2]->Animacion();
+		} break;
+		case 9: {
+			Trolls[3]->Animacion();
+		} break;
+		case 10: {
+			Trolls[3]->Animacion();
+		} break;
+		case 11: {
+			Trolls[3]->Animacion();
+		} break;
+		case 12: {
+			Trolls[4]->Animacion();
+		} break;
+		case 13: {
+			Trolls[4]->Animacion();
+		} break;
+		case 14: {
+			Trolls[4]->Animacion();
+		} break;
+		case 15: {
+			Trolls[5]->Animacion();
+		} break;
+		case 16: {
+			Trolls[5]->Animacion();
+		} break;
+		case 17: {
+			Trolls[5]->Animacion();
+		} break;
+		case 18: {
+			Trolls[6]->Animacion();
+		} break;
+		case 19: {
+			Trolls[6]->Animacion();
+		} break;
+		case 20: {
+			Trolls[6]->Animacion();
+		} break;
+
+		}
 
 		//Locket
 		glPushMatrix();
@@ -702,7 +771,13 @@ public:
 		delete Friend[10];
 		delete Friend[11];
 		delete Axe;
-		delete Troll;
+		delete Trolls[0];
+		delete Trolls[1];
+		delete Trolls[2];
+		delete Trolls[3];
+		delete Trolls[4];
+		delete Trolls[5];
+		delete Trolls[6];
 		delete Locket;
 		delete Table;
 		delete Elf[0];
