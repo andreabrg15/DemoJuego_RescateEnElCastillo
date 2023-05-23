@@ -12,6 +12,7 @@ public:
 	Espada(float _x, float _z, float _rangex, float _rangez, string modelPath, string texturePath, bool mode):Animados(_x, _z, _rangex, _rangez, modelPath, texturePath, mode)
 	{}
 	void Animacion() {
+		this->setZ(AnimZ);
 
 		if (devuelta) {
 			AnimAngulo += 5;

@@ -51,6 +51,8 @@ public:
 	/*10*/EDXFramework::Model* Kitchen;
 	/*11*/EDXFramework::Model* Cart;
 	/*12*/EDXFramework::Model* Tree;
+	/*13*/EDXFramework::Model* Casserole;
+	/*14*/EDXFramework::Model* Barrel;
 
 	bool tomarcubeta = false;
 	bool salvar = false;
@@ -150,9 +152,11 @@ public:
 		Bucket = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Cubeta//Cubeta.obj", "Modelos//Cubeta//Cubeta.bmp", 1);
 		Swords = new Espada(30.0, 100.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
 		Statue = new EDXFramework::Model(-55, 104, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
-		Kitchen = new EDXFramework::Model(0, 86, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
+		Kitchen = new EDXFramework::Model(0, 75, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
 		Cart = new EDXFramework::Model(35, -40, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
 		Tree = new EDXFramework::Model(-120, 15, 2.5, 2.5, "Modelos//Arbol//Arbol.obj", "Modelos//Arbol//Arbol.bmp", 1);
+		Casserole = new EDXFramework::Model(-10, 75, 2.5, 2.5, "Modelos//Cazuela//Cazuela.obj", "Modelos//Cazuela//Cazuela.bmp", 1);
+		Barrel = new EDXFramework::Model(32, 75, 2.5, 2.5, "Modelos//Barril//Barril.obj", "Modelos//Barril//Barril.bmp", 1);
 
 		//Colisiones del castillo (35):
 		pared_frente_izq_E = new Colisiones(-8.96, 58.21, 10.0, 0.5);
@@ -250,6 +254,12 @@ public:
 		if (Friend[0]->colisiona(px, pz)) {
 			salvar = true;
 		}
+		//Ejemplo de como mostrar mensajes en los objetos
+		/*if (Cart->colisiona(px, pz)) {
+			MessageBox(hWnd, "No toques a los elfos, te restaran salud", "Advertencia", MB_OK);
+			px = pxAnt;
+			pz = pzAnt;
+		}*/
 
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
 
@@ -562,14 +572,12 @@ public:
 			glScalef(2.0, 2.0, 2.0);
 			Bucket->Draw();
 			glPopMatrix();
+			if (Tree->colisiona(px, pz)) {
+				tomarcubeta = false;
+			}
 		}
 
 		//Swords
-		/*glPushMatrix();
-			glTranslatef(Swords->getX(), 22.0f, Swords->getZ());
-			glScalef(3, 3, 3);
-			Swords->Draw();
-		glPopMatrix();*/
 		Swords->Animacion();
 
 		//Statue
@@ -582,9 +590,9 @@ public:
 
 		//Kitchen   
 		glPushMatrix();
-			glTranslatef(Kitchen->getX(), 21.0f, Kitchen->getZ());
-			glScalef(1.5, 1.5, 1.5);
-			glRotatef(90, 0, 1, 0);
+			glTranslatef(Kitchen->getX(), 20.5f, Kitchen->getZ());
+			glScalef(2, 2, 2);
+			glRotatef(-180, 0, 1, 0);
 			Kitchen->Draw();
 		glPopMatrix();
 
@@ -601,6 +609,20 @@ public:
 			glTranslatef(Tree->getX(), 18.5f, Tree->getZ());
 			glScalef(2.5, 2.5, 2.5);
 			Tree->Draw();
+		glPopMatrix();
+
+		//Casserole
+		glPushMatrix();
+			glTranslatef(Casserole->getX(), 18.8, Casserole->getZ());
+			glScalef(7, 7, 7);
+			Casserole->Draw();
+		glPopMatrix();
+
+		//Barrel
+		glPushMatrix();
+			glTranslatef(Barrel->getX(), 18.9, Barrel->getZ());
+			glScalef(7, 7, 7);
+			Barrel->Draw();
 		glPopMatrix();
 
 		glPushMatrix();
@@ -688,6 +710,8 @@ public:
 		delete Kitchen;
 		delete Cart;
 		delete Tree;
+		delete Casserole;
+		delete Barrel;
 	}
 };
 #endif
