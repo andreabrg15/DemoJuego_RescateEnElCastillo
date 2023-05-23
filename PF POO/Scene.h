@@ -53,6 +53,7 @@ public:
 	/*12*/EDXFramework::Model* Tree;
 	/*13*/EDXFramework::Model* Casserole;
 	/*14*/EDXFramework::Model* Barrel;
+	/*15*/EDXFramework::Model* Book;
 
 	bool tomarcubeta = false;
 	bool salvar = false;
@@ -157,6 +158,7 @@ public:
 		Tree = new EDXFramework::Model(-120, 15, 2.5, 2.5, "Modelos//Arbol//Arbol.obj", "Modelos//Arbol//Arbol.bmp", 1);
 		Casserole = new EDXFramework::Model(-10, 75, 2.5, 2.5, "Modelos//Cazuela//Cazuela.obj", "Modelos//Cazuela//Cazuela.bmp", 1);
 		Barrel = new EDXFramework::Model(32, 75, 2.5, 2.5, "Modelos//Barril//Barril.obj", "Modelos//Barril//Barril.bmp", 1);
+		Book = new EDXFramework::Model(20, 75, 2.5, 2.5, "Modelos//Libro//Libro.obj", "Modelos//Libro//Libro.bmp", 1);
 
 		//Colisiones del castillo (35):
 		pared_frente_izq_E = new Colisiones(-8.96, 58.21, 10.0, 0.5);
@@ -625,6 +627,13 @@ public:
 			Barrel->Draw();
 		glPopMatrix();
 
+		//Book
+		glPushMatrix();
+			glTranslatef(Book->getX(), 25.0, Book->getZ());
+			glRotatef(-45, 1, 0, 0);
+			Book->Draw();
+		glPopMatrix();
+
 		glPushMatrix();
 		for (int i = 0; i < BILLSIZE; i++)
 			//Aqui puede ir algo en especial, en tu carpeta de HEADER_FILES, el primer archivo es la respuesta.
@@ -712,6 +721,7 @@ public:
 		delete Tree;
 		delete Casserole;
 		delete Barrel;
+		delete Book;
 	}
 };
 #endif
