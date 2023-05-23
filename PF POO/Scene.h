@@ -18,7 +18,6 @@
 #include "Libro.h"
 #include "Troll.h"
 #include "Colisiones.h"
-#include "UI.h"
 #include <ctime>
 
 #define BILLSIZE 50
@@ -38,7 +37,6 @@ public:
 	Terrain *terrain;
 	Water *lago;
 	GLfloat AmbMat[4] = { 255, 255, 220, 1 };
-	UI* lifebar;
 
 	/*Construccion*/EDXFramework::Model* Castle;
 	/*1*/Amigo* Friend[12];
@@ -123,8 +121,6 @@ public:
 		glEnable(GL_LIGHT0);
 		glLightfv(GL_LIGHT0, GL_POSITION, AmbPos);
 
-		lifebar = new UI(hWnd, L"Imagenes//lifebar1.bmp", 192, 48, 800, 100);
-
 		lago = new Water(hWnd, NULL, L"Imagenes//water.png", 512, 512);
 
 		terrain = new Terrain(hWnd, L"Imagenes//terreno.png", L"Imagenes//RockGrassy.jpg", L"Imagenes//RockGrassy.jpg", 400, 400);
@@ -154,7 +150,7 @@ public:
 		Trolls[5] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll6.obj", "Modelos//Troll//Troll.bmp", 1);
 		Trolls[6] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll7.obj", "Modelos//Troll//Troll.bmp", 1);
 		
-		Locket = new EDXFramework::Model(-118, 8.0, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
+		Locket = new EDXFramework::Model(-118, 1, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
 		Table = new EDXFramework::Model(-40, 129, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
 		Elf[0] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo1.obj", "Modelos//Elfo//Elfo.bmp", 1);
@@ -267,7 +263,7 @@ public:
 		rebotar(pared_interior_der->colisiona(px, pz));
 		rebotar(pared_interior_atras->colisiona(px, pz));
 		rebotar(Axe->colisiona(px, pz));
-		if (Friend[0]->colisiona(px, pz)) {
+		if (Friend[0]->colisiona(px, pz) && tomarmedallon) {
 			ganar = true;
 		}
 		if (vida <= 0) {
@@ -296,11 +292,16 @@ public:
 			tomarcubeta = true;
 		}
 		if (Tree->colisiona(px, pz) && tomarcubeta == true) {
-			MessageBox(hWnd, "Me has alimentado, solo puedo darte una recompensa: el medallon de plata\n\nPISTA: Ahora eres inmune a los trolls", "Pista", MB_OK);
+			MessageBox(hWnd, "Me has alimentado, solo puedo darte una recompensa: el medallon de plata", "Pista", MB_OK);
 			px = pxAnt;
 			pz = pzAnt;
 			tomarcubeta = false;
 			tomarmedallon = true;
+		}
+		if (Locket->colisiona(px, pz) && tomarmedallon) {
+			MessageBox(hWnd, "Tocaste el medallon, ahora eres inmune a los trolls", "Pista", MB_OK);
+			px = pxAnt;
+			pz = pzAnt;
 		}
 
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
@@ -484,79 +485,91 @@ public:
 		Axe->Animacion();
 
 		//Troll
-		switch (Trolls[0]->getposeTroll()) {
-		case 0: {
-			Trolls[0]->Animacion(px, pz);
-		} break;
-		case 1: {
-			Trolls[0]->Animacion(px, pz);
-		} break;
-		case 2: {
-			Trolls[0]->Animacion(px, pz);
-		} break;
-		case 3: {
-			Trolls[1]->Animacion(px, pz);
-		} break;
-		case 4: {
-			Trolls[1]->Animacion(px, pz);
-		} break;
-		case 5: {
-			Trolls[1]->Animacion(px, pz);
-		} break;
-		case 6: {
-			Trolls[2]->Animacion(px, pz);
-		} break;
-		case 7: {
-			Trolls[2]->Animacion(px, pz);
-		} break;
-		case 8: {
-			Trolls[2]->Animacion(px, pz);
-		} break;
-		case 9: {
-			Trolls[3]->Animacion(px, pz);
-		} break;
-		case 10: {
-			Trolls[3]->Animacion(px, pz);
-		} break;
-		case 11: {
-			Trolls[3]->Animacion(px, pz);
-		} break;
-		case 12: {
-			Trolls[4]->Animacion(px, pz);
-		} break;
-		case 13: {
-			Trolls[4]->Animacion(px, pz);
-		} break;
-		case 14: {
-			Trolls[4]->Animacion(px, pz);
-		} break;
-		case 15: {
-			Trolls[5]->Animacion(px, pz);
-		} break;
-		case 16: {
-			Trolls[5]->Animacion(px, pz);
-		} break;
-		case 17: {
-			Trolls[5]->Animacion(px, pz);
-		} break;
-		case 18: {
-			Trolls[6]->Animacion(px, pz);
-		} break;
-		case 19: {
-			Trolls[6]->Animacion(px, pz);
-		} break;
-		case 20: {
-			Trolls[6]->Animacion(px, pz);
-		} break;
+		if (!tomarmedallon) {
+			switch (Trolls[0]->getposeTroll()) {
+			case 0: {
+				Trolls[0]->Animacion(px, pz);
+			} break;
+			case 1: {
+				Trolls[0]->Animacion(px, pz);
+			} break;
+			case 2: {
+				Trolls[0]->Animacion(px, pz);
+			} break;
+			case 3: {
+				Trolls[1]->Animacion(px, pz);
+			} break;
+			case 4: {
+				Trolls[1]->Animacion(px, pz);
+			} break;
+			case 5: {
+				Trolls[1]->Animacion(px, pz);
+			} break;
+			case 6: {
+				Trolls[2]->Animacion(px, pz);
+			} break;
+			case 7: {
+				Trolls[2]->Animacion(px, pz);
+			} break;
+			case 8: {
+				Trolls[2]->Animacion(px, pz);
+			} break;
+			case 9: {
+				Trolls[3]->Animacion(px, pz);
+			} break;
+			case 10: {
+				Trolls[3]->Animacion(px, pz);
+			} break;
+			case 11: {
+				Trolls[3]->Animacion(px, pz);
+			} break;
+			case 12: {
+				Trolls[4]->Animacion(px, pz);
+			} break;
+			case 13: {
+				Trolls[4]->Animacion(px, pz);
+			} break;
+			case 14: {
+				Trolls[4]->Animacion(px, pz);
+			} break;
+			case 15: {
+				Trolls[5]->Animacion(px, pz);
+			} break;
+			case 16: {
+				Trolls[5]->Animacion(px, pz);
+			} break;
+			case 17: {
+				Trolls[5]->Animacion(px, pz);
+			} break;
+			case 18: {
+				Trolls[6]->Animacion(px, pz);
+			} break;
+			case 19: {
+				Trolls[6]->Animacion(px, pz);
+			} break;
+			case 20: {
+				Trolls[6]->Animacion(px, pz);
+			} break;
 
+			}
+		}
+		else {
+			glPushMatrix();
+			glTranslatef(Trolls[0]->getX(), 18.5f, Trolls[0]->getZ());
+			glScalef(2, 2, 2);
+			glRotatef(-90, 0, 1, 0);
+			Trolls[0]->Draw();
+			glPopMatrix();
 		}
 
 		//Locket
-		glPushMatrix();
-			glTranslatef(Locket->getX(), 1.5f, Locket->getZ());
+		if (tomarmedallon) {
+			glPushMatrix();
+			glTranslatef(Locket->getX(), -2.5, Locket->getZ());
 			glScalef(18, 18, 18);
 			Locket->Draw();
-		glPopMatrix();
+			glPopMatrix();
+		}
 
 		//Table
 		glPushMatrix();
@@ -743,7 +756,6 @@ public:
 		delete skyDome;
 		delete terrain;
 		delete vistaAgua;
-		delete lifebar;
 		delete pared_frente_izq_E;
 		delete torre_frente_izq_E;
 		delete pared_frente_izq_izq_E;

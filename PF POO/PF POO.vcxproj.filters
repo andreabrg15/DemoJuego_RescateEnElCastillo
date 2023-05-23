@@ -95,9 +95,6 @@
     <ClInclude Include="Colisiones.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="UI.h">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="Amigo.h">
       <Filter>Header Files</Filter>
     </ClInclude>

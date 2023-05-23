@@ -173,10 +173,6 @@ LRESULT CALLBACK WindowProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lPara
 			scene->move('b');
 			renderiza = true;
 			return 0;
-		case 0x49: //I
-			while (GetAsyncKeyState(0x49))
-				scene->lifebar->Draw();
-			return 0;
 		}
 		break;
 	case WM_TIMER:
