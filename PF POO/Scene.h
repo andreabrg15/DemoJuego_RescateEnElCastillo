@@ -103,6 +103,7 @@ public:
 	Colisiones* pared_interior_atras;
 
 	int randNum;
+	int vida = 100;
 
 	Scene(HWND hWnd)
 	{
@@ -266,10 +267,22 @@ public:
 		rebotar(pared_interior_der->colisiona(px, pz));
 		rebotar(pared_interior_atras->colisiona(px, pz));
 		rebotar(Axe->colisiona(px, pz));
-		rebotar(Trolls[0]->colisiona(px, pz));
-		rebotar(Elf[0]->colisiona(px, pz));
 		if (Friend[0]->colisiona(px, pz)) {
 			ganar = true;
+		}
+		if (vida <= 0) {
+			perder = true;
+		}
+		if (perder) {
+			MessageBox(hWnd, "Ya no tienes salud, perdiste", "Fin del juego", MB_OK);
+		}
+		if (Elf[0]->colisiona(px, pz)) {
+			Elf[0]->Atacar(vida);
+			rebotar(Elf[0]->colisiona(px, pz));
+		}
+		if (Trolls[0]->colisiona(px, pz) && !tomarmedallon) {
+			Trolls[0]->Atacar(vida);
+			rebotar(Trolls[0]->colisiona(px, pz));
 		}
 		if (Book->colisiona(px, pz)) {
 			MessageBox(hWnd, "Si a un troll quieres enfrentar, el medallon de plata debes buscar\n\nPISTA: Ve al pozo y consigue algo de agua", "Pista", MB_OK);
@@ -473,67 +486,67 @@ public:
 		//Troll
 		switch (Trolls[0]->getposeTroll()) {
 		case 0: {
-			Trolls[0]->Animacion();
+			Trolls[0]->Animacion(px, pz);
 		} break;
 		case 1: {
-			Trolls[0]->Animacion();
+			Trolls[0]->Animacion(px, pz);
 		} break;
 		case 2: {
-			Trolls[0]->Animacion();
+			Trolls[0]->Animacion(px, pz);
 		} break;
 		case 3: {
-			Trolls[1]->Animacion();
+			Trolls[1]->Animacion(px, pz);
 		} break;
 		case 4: {
-			Trolls[1]->Animacion();
+			Trolls[1]->Animacion(px, pz);
 		} break;
 		case 5: {
-			Trolls[1]->Animacion();
+			Trolls[1]->Animacion(px, pz);
 		} break;
 		case 6: {
-			Trolls[2]->Animacion();
+			Trolls[2]->Animacion(px, pz);
 		} break;
 		case 7: {
-			Trolls[2]->Animacion();
+			Trolls[2]->Animacion(px, pz);
 		} break;
 		case 8: {
-			Trolls[2]->Animacion();
+			Trolls[2]->Animacion(px, pz);
 		} break;
 		case 9: {
-			Trolls[3]->Animacion();
+			Trolls[3]->Animacion(px, pz);
 		} break;
 		case 10: {
-			Trolls[3]->Animacion();
+			Trolls[3]->Animacion(px, pz);
 		} break;
 		case 11: {
-			Trolls[3]->Animacion();
+			Trolls[3]->Animacion(px, pz);
 		} break;
 		case 12: {
-			Trolls[4]->Animacion();
+			Trolls[4]->Animacion(px, pz);
 		} break;
 		case 13: {
-			Trolls[4]->Animacion();
+			Trolls[4]->Animacion(px, pz);
 		} break;
 		case 14: {
-			Trolls[4]->Animacion();
+			Trolls[4]->Animacion(px, pz);
 		} break;
 		case 15: {
-			Trolls[5]->Animacion();
+			Trolls[5]->Animacion(px, pz);
 		} break;
 		case 16: {
-			Trolls[5]->Animacion();
+			Trolls[5]->Animacion(px, pz);
 		} break;
 		case 17: {
-			Trolls[5]->Animacion();
+			Trolls[5]->Animacion(px, pz);
 		} break;
 		case 18: {
-			Trolls[6]->Animacion();
+			Trolls[6]->Animacion(px, pz);
 		} break;
 		case 19: {
-			Trolls[6]->Animacion();
+			Trolls[6]->Animacion(px, pz);
 		} break;
 		case 20: {
-			Trolls[6]->Animacion();
+			Trolls[6]->Animacion(px, pz);
 		} break;
 
 		}

@@ -6,9 +6,9 @@ class Enemigos : public Animados
 public:
 	Enemigos(float _x, float _z, float _rangex, float _rangez, string modelPath, string texturePath, bool mode) : Animados(_x, _z, _rangex, _rangez, modelPath, texturePath, mode)
 	{}
-	virtual void Atacar(int vida)
+	void Atacar(int &vida) //Resta vida al jugador
 	{
-		vida--; //Restar vida del jugador
+		vida -= 10;
 	}
 };
 
