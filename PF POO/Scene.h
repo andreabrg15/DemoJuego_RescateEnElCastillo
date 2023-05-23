@@ -59,7 +59,9 @@ public:
 	/*15*/ Libro* Book;
 
 	bool tomarcubeta = false;
-	bool salvar = false;
+	bool tomarmedallon = false;
+	bool ganar = false;
+	bool perder = false;
 
 	Billboard *billBoard[BILLSIZE];
 	Fog* vistaAgua = new Fog();
@@ -217,7 +219,7 @@ public:
 
 		cameraInitialize();
 
-		//MessageBox(hWnd, "Tu amigo ha sido capturado por los trolls que albergan este castillo, apresurate a salvarlo, PISTA: porque no buscas un poco de agua?", "Start", MB_OK);
+		MessageBox(hWnd, "Tu amigo ha sido capturado por el troll que alberga este castillo, apresurate a salvarlo, PISTA: Busca el libro dentro del castillo", "Start", MB_OK);
 	}
 
 	void Billboards(Billboard *bills[], HWND hWnd)
@@ -266,18 +268,27 @@ public:
 		rebotar(Axe->colisiona(px, pz));
 		rebotar(Trolls[0]->colisiona(px, pz));
 		rebotar(Elf[0]->colisiona(px, pz));
-		if (Well->colisiona(px, pz)) {
-			tomarcubeta = true;
-		}
 		if (Friend[0]->colisiona(px, pz)) {
-			salvar = true;
+			ganar = true;
 		}
-		//Ejemplo de como mostrar mensajes en los objetos
-		/*if (Cart->colisiona(px, pz)) {
-			MessageBox(hWnd, "No toques a los elfos, te restaran salud", "Advertencia", MB_OK);
+		if (Book->colisiona(px, pz)) {
+			MessageBox(hWnd, "Si a un troll quieres enfrentar, el medallon de plata debes buscar\n\nPISTA: Ve al pozo y consigue algo de agua", "Pista", MB_OK);
 			px = pxAnt;
 			pz = pzAnt;
-		}*/
+		}
+		if (Well->colisiona(px, pz)) {
+			MessageBox(hWnd, "Se dice que si le das un poco de agua al arbol junto al castillo, éste te recompensará\n\nPISTA: Aqui tienes una cubeta llena, intentálo", "Pista", MB_OK);
+			px = pxAnt;
+			pz = pzAnt;
+			tomarcubeta = true;
+		}
+		if (Tree->colisiona(px, pz) && tomarcubeta == true) {
+			MessageBox(hWnd, "Me has alimentado, solo puedo darte una recompensa: el medallon de plata\n\nPISTA: Ahora eres inmune a los trolls", "Pista", MB_OK);
+			px = pxAnt;
+			pz = pzAnt;
+			tomarcubeta = false;
+			tomarmedallon = true;
+		}
 
 		skyRotation < 360 ? skyRotation +=0.1f : skyRotation = 0;
 
@@ -333,7 +344,7 @@ public:
 		glPopMatrix();
 
 		//Friend
-		if (salvar) {
+		if (ganar) {
 			switch (Friend[0]->getposeFriend()) {
 			case 0: {
 				Friend[0]->Animacion();
@@ -442,6 +453,7 @@ public:
 			} break;
 			case 35: {
 				Friend[11]->Animacion();
+				MessageBox(hWnd, "Ganaste, has salvado a tu amigo", "Felicidades", MB_OK);
 			} break;
 
 			}
@@ -650,9 +662,6 @@ public:
 			glScalef(2.0, 2.0, 2.0);
 			Bucket->Draw();
 			glPopMatrix();
-			if (Tree->colisiona(px, pz)) {
-				tomarcubeta = false;
-			}
 		}
 
 		//Swords
