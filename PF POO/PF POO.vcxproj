@@ -95,6 +95,7 @@
     <ClInclude Include="EDXFramework.h" />
     <ClInclude Include="Elfo.h" />
     <ClInclude Include="Enemigos.h" />
+    <ClInclude Include="Espada.h" />
     <ClInclude Include="Hacha.h" />
     <ClInclude Include="resource.h" />
     <ClInclude Include="GamePadRR.h" />

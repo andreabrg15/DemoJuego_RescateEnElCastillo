@@ -104,6 +104,9 @@
     <ClInclude Include="Hacha.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="Espada.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <ResourceCompile Include="PF POO.rc">

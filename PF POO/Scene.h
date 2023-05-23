@@ -14,6 +14,7 @@
 #include "Amigo.h"
 #include "Elfo.h"
 #include "Hacha.h"
+#include "Espada.h"
 #include "Colisiones.h"
 #include "UI.h"
 
@@ -45,7 +46,7 @@ public:
 	/*6*/ Elfo* Elf[10];
 	/*7*/EDXFramework::Model* Well;
 		EDXFramework::Model* Bucket;
-	/*8*/EDXFramework::Model* Swords;
+	/*8*/ Espada* Swords;
 	/*9*/EDXFramework::Model* Statue;
 	/*10*/EDXFramework::Model* Kitchen;
 	/*11*/EDXFramework::Model* Cart;
@@ -147,7 +148,7 @@ public:
 
 		Well = new EDXFramework::Model(32.0, 15, 2.5, 2.5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
 		Bucket = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Cubeta//Cubeta.obj", "Modelos//Cubeta//Cubeta.bmp", 1);
-		Swords = new EDXFramework::Model(14.0, 20.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
+		Swords = new Espada(30.0, 100.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
 		Statue = new EDXFramework::Model(-55, 104, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
 		Kitchen = new EDXFramework::Model(0, 86, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
 		Cart = new EDXFramework::Model(35, -40, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
@@ -564,11 +565,12 @@ public:
 		}
 
 		//Swords
-		glPushMatrix();
+		/*glPushMatrix();
 			glTranslatef(Swords->getX(), 22.0f, Swords->getZ());
 			glScalef(3, 3, 3);
 			Swords->Draw();
-		glPopMatrix();
+		glPopMatrix();*/
+		Swords->Animacion();
 
 		//Statue
 		glPushMatrix();
