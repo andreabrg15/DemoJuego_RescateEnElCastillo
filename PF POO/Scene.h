@@ -142,38 +142,38 @@ public:
 
 		Axe = new Hacha(-75, 84, 1.5, 0.5, "Modelos//Hacha//Hacha.obj", "Modelos//Hacha//Hacha.bmp", 1);
 		
-		Trolls[0] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll1.obj", "Modelos//Troll//Troll.bmp", 1);
-		Trolls[1] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll2.obj", "Modelos//Troll//Troll.bmp", 1);
-		Trolls[2] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll3.obj", "Modelos//Troll//Troll.bmp", 1);
-		Trolls[3] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll4.obj", "Modelos//Troll//Troll.bmp", 1);
-		Trolls[4] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll5.obj", "Modelos//Troll//Troll.bmp", 1);
-		Trolls[5] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll6.obj", "Modelos//Troll//Troll.bmp", 1);
-		Trolls[6] = new Troll(10.0, 0, 1.65, 1.85, "Modelos//Troll//Troll7.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[0] = new Troll(10.0, 0, 2, 2, "Modelos//Troll//Troll1.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[1] = new Troll(10.0, 0, 2, 2, "Modelos//Troll//Troll2.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[2] = new Troll(10.0, 0, 2, 2, "Modelos//Troll//Troll3.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[3] = new Troll(10.0, 0, 2, 2, "Modelos//Troll//Troll4.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[4] = new Troll(10.0, 0, 2, 2, "Modelos//Troll//Troll5.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[5] = new Troll(10.0, 0, 2, 2, "Modelos//Troll//Troll6.obj", "Modelos//Troll//Troll.bmp", 1);
+		Trolls[6] = new Troll(10.0, 0, 2, 2, "Modelos//Troll//Troll7.obj", "Modelos//Troll//Troll.bmp", 1);
 		
-		Locket = new EDXFramework::Model(-118, 1, 2.5, 2.5, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
-		Table = new EDXFramework::Model(-40, 129, 2.5, 2.5, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
+		Locket = new EDXFramework::Model(-113, -5, 3, 3, "Modelos//Medallon//Medallon.obj", "Modelos//Medallon//Medallon.bmp", 1);
+		Table = new EDXFramework::Model(-40, 129, 4, 4, "Modelos//Mesa//Mesa.obj", "Modelos//Mesa//Mesa.bmp", 1);
 		
-		Elf[0] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo1.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[1] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo2.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[2] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo3.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[3] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo4.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[4] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo5.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[5] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo6.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[6] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo7.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[7] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo8.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[8] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo9.obj", "Modelos//Elfo//Elfo.bmp", 1);
-		Elf[9] = new Elfo(-20, 46, 1.85, 1.85, "Modelos//Elfo//Elfo10.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[0] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo1.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[1] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo2.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[2] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo3.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[3] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo4.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[4] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo5.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[5] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo6.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[6] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo7.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[7] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo8.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[8] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo9.obj", "Modelos//Elfo//Elfo.bmp", 1);
+		Elf[9] = new Elfo(-20, 46, 2.5, 2.5, "Modelos//Elfo//Elfo10.obj", "Modelos//Elfo//Elfo.bmp", 1);
 
-		Well = new EDXFramework::Model(32.0, 15, 2.5, 2.5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
+		Well = new EDXFramework::Model(32.0, 15, 5, 5, "Modelos//Pozo//Pozo.obj", "Modelos//Pozo//Pozo.bmp", 1);	
 		Bucket = new EDXFramework::Model(16.0, -10.0, 2.5, 2.5, "Modelos//Cubeta//Cubeta.obj", "Modelos//Cubeta//Cubeta.bmp", 1);
-		Swords = new Espada(30.0, 100.0, 2.5, 2.5, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
-		Statue = new EDXFramework::Model(-55, 104, 2.5, 2.5, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
+		Swords = new Espada(30.0, 100.0, 2.5, 4, "Modelos//Espadas//Espadas.obj", "Modelos//Espadas//Espadas.bmp", 1);
+		Statue = new EDXFramework::Model(-55, 104, 3, 3, "Modelos//Estatua//Estatua.obj", "Modelos//Estatua//Estatua.bmp", 1);
 		Kitchen = new EDXFramework::Model(0, 75, 2.5, 2.5, "Modelos//Cocina//Cocina.obj", "Modelos//Cocina//Cocina.bmp", 1);
-		Cart = new EDXFramework::Model(randNum, -25, 2.5, 2.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
-		Tree = new EDXFramework::Model(-120, 15, 2.5, 2.5, "Modelos//Arbol//Arbol.obj", "Modelos//Arbol//Arbol.bmp", 1);
+		Cart = new EDXFramework::Model(randNum, -25, 7.5, 7.5, "Modelos//Carreta//Carreta.obj", "Modelos//Carreta//Carreta.bmp", 1);
+		Tree = new EDXFramework::Model(-120, 15, 5.5, 5.5, "Modelos//Arbol//Arbol.obj", "Modelos//Arbol//Arbol.bmp", 1);
 		Casserole = new EDXFramework::Model(-10, 75, 2.5, 2.5, "Modelos//Cazuela//Cazuela.obj", "Modelos//Cazuela//Cazuela.bmp", 1);
-		Barrel = new EDXFramework::Model(32, 75, 2.5, 2.5, "Modelos//Barril//Barril.obj", "Modelos//Barril//Barril.bmp", 1);
-		Book = new Libro(20, 75, 2.5, 2.5, "Modelos//Libro//Libro.obj", "Modelos//Libro//Libro.bmp", 1);
+		Barrel = new EDXFramework::Model(32, 75, 3, 3, "Modelos//Barril//Barril.obj", "Modelos//Barril//Barril.bmp", 1);
+		Book = new Libro(20, 75, 3, 4, "Modelos//Libro//Libro.obj", "Modelos//Libro//Libro.bmp", 1);
 
 		//Colisiones del castillo (35):
 		pared_frente_izq_E = new Colisiones(-8.96, 58.21, 10.0, 0.5);
@@ -263,6 +263,12 @@ public:
 		rebotar(pared_interior_der->colisiona(px, pz));
 		rebotar(pared_interior_atras->colisiona(px, pz));
 		rebotar(Axe->colisiona(px, pz));
+		rebotar(Swords->colisiona(px, pz));
+		rebotar(Statue->colisiona(px, pz));
+		rebotar(Kitchen->colisiona(px, pz));
+		rebotar(Cart->colisiona(px, pz));
+		rebotar(Casserole->colisiona(px, pz));
+		rebotar(Barrel->colisiona(px, pz));
 		if (Friend[0]->colisiona(px, pz) && tomarmedallon) {
 			ganar = true;
 		}

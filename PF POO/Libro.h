@@ -14,14 +14,14 @@ public:
 	void Animacion() {
 		if (volver) {
 			AnimY -= 0.1;
-			if (AnimY <= 25) {
+			if (AnimY <= 23) {
 				volver = false;
 			}
 		}
 		else {
 			if (!volver) {
 				AnimY += 0.1;
-				if (AnimY >= 26) {
+				if (AnimY >= 24) {
 					volver = true;
 				}
 			}
@@ -52,6 +52,6 @@ public:
 };
 
 float Libro::AnimEscala = 1;
-float Libro::AnimY = 25;
+float Libro::AnimY = 23;
 
 #endif
